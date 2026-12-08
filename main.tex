@@ -1,0 +1,923 @@
+% Matrix-Level Failure of Zagier's Nahm-Duality Conjecture:
+% Infinite Integer Counterexample Families, Galois Obstructions,
+% and Gieseking-Volume Instanton Oscillations
+% Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
+
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{mathrsfs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=blue!50!black,
+    urlcolor=blue!50!black
+}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[3]
+\raggedbottom
+
+% Theorem-like environments (no cleveref: TeX Live 2026 compatibility)
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Operators and macros
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\denom}{denom}
+\newcommand{\ceff}{c_{\mathrm{eff}}}
+\newcommand{\Dlift}{\mathcal{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\Bgrp}{\mathcal{B}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\qpoch}[2]{(#1;#2)_\infty}
+
+\title[Matrix-Level Failure of Zagier's Nahm-Duality Conjecture]{%
+Matrix-Level Failure of Zagier's Nahm-Duality Conjecture: Infinite Integer Counterexample Families, Galois Obstructions, and Gieseking-Volume Instanton Oscillations}
+
+\author{Jouni Helminen}
+\address{Independent researcher}
+\email{jouni@helminen.co}
+
+\date{December 8, 2026}
+
+\subjclass[2020]{Primary 11F27, 11P84, 33D15; Secondary 11D09, 11F11, 11G55, 41A60}
+
+\keywords{Nahm sums; Zagier duality; Durfee-rectangle lift; Bloch group; Gieseking volume; Pell equations; Meinardus integral; modular forms; Rogers--Ramanujan identities}
+
+\begin{document}
+
+\begin{abstract}
+Zagier's 2007 duality conjecture predicts that modularity of a positive-definite rational Nahm sum $q^c S_{A,b}(q)$ transfers under matrix inversion $A \mapsto A^{-1}$. While Wang (\texttt{arXiv:2411.09701}) and Cao--Wang (\texttt{arXiv:2412.15767}) disproved the \emph{triple-level} conjecture $(A,b,c) \mapsto (A^{-1}, A^{-1}b, c')$, in every previously known counterexample \emph{both} $A$ and $A^{-1}$ remain modular on other rational shifts. We disprove \emph{matrix-level} Zagier duality unconditionally across all finite-index subgroups $\Gamma \subset \SL_2(\Z)$ (congruence or non-congruence), arbitrary weights $k \in \frac{1}{2}\Z$, and finite-order multipliers, via an infinite family of positive-definite integer rank-$3$ matrices constructed by the Durfee-rectangle lifting operator $\Dlift_{a,v}$:
+\[
+M_m := \Dlift_{8m, 2m}((1/2)) =
+\begin{pmatrix}
+\frac{m+1}{2} & 2m & -2m \\
+2m & 8m & 1 - 8m \\
+-2m & 1 - 8m & 8m
+\end{pmatrix}
+\in \Sym_3(\Z)_{>0}
+\]
+for every odd $m \ge 1$ (with $\det M_m = \frac{15m-1}{2}$). For every odd $m \ge 1$, the inverse $M_m^{-1} = \Dlift_{\frac{8m}{15m-1}, -\frac{4m}{15m-1}}((2))$ is unconditionally modular at the quarter-period shifts $b^* = (b_B^* - \frac{m}{15m-1},\allowbreak \frac{2m}{15m-1},\allowbreak -\frac{2m}{15m-1})^\top$ ($b_B^* \in \{0,1\}$), whereas $M_m$ admits \emph{no} modular shift $b \in \Q^3$. For all odd $m \ge 3$, $M_m$ is strictly non-Euler ($\diag(M_m)$ and $\diag(M_m^{-1})$ avoid $\{1,\frac{1}{2}\}$), led by the minimal non-Euler witness $M_3$ ($\det = 22$) and the minimal integer witness $M_1$ ($\det = 7$). From the standpoint of $3$D Chern--Simons theory, Gukov--Manolescu $F_K(q)$ invariants, and \'Ecalle resurgence, $M_m$ and the companion family $N_p$ below provide explicit multi-dimensional $q$-series partition functions whose perturbative expansion around the positive real vacuum vanishes to infinite loop order ($c_k = 0$ for all $k \ge 2$), yet a non-perturbative complex saddle carrying the exact regular ideal tetrahedron / Gieseking manifold volume $v_3 = \operatorname{Cl}_2(\pi/3)$ (half the figure-eight knot complement volume $2v_3$) breaks modularity across the Stokes wall.
+
+The proof unites three self-contained pillars:
+\begin{enumerate}[(1)]
+\item \emph{Universal quarter-period cancellation (Theorem~\ref{thm:quarter-period}):} For every half-integer Durfee lift $\Dlift_{a,v}(B)$ ($v \in \frac{a}{2}\Z^r$) of a modular pair $(B, b_B)$, shifting to $\beta = \frac{a}{4}$ annihilates the parity-antisymmetric theta component identically, proving $S_{\Dlift_{a,v}(B), (b_B + \frac{v}{4}, \frac{a}{4}, -\frac{a}{4})}(q) = \frac{\psi(q^{a/4})}{(q;q)_\infty} S_{B, b_B}(q)$. This yields modularity of $M_m^{-1}$, of the rank-$3$ integer matrix $N_2 := \Dlift_{4,2}((2))$ ($\det = 13$, the first rank-$3$ integer counterexample to the strong Bloch-torsion implication $\text{(c)} \Rightarrow \text{(a)}$ of Calegari--Garoufalidis--Zagier, completing Cao--Wang \texttt{arXiv:2606.13590} on $A_1 = 2$), and of rank-$4$ $\infty$-loop non-modular lifts at $b = 0$.
+\item \emph{All-$m$ Galois--Pell obstruction and Gieseking-volume oscillations (Theorem~\ref{thm:matrix-duality-fail}):} Computing $c_1(M_m,b)$ in $\Q(\rho)$ ($\rho^4 + \rho^2 - 1 = 0$) reduces $S \neq 1$ to the generalized Pell equation $X^2 - 481 Z^2 = 25$ ($X = 1443m - 190$), whose two positive-$X$ fundamental orbits $(5,0)$ and $(18949,\pm 864)$ are ruled out modulo $(3,13,37)$ for every $m \ge 1$. On the surviving locus $S = 1$, $b_B \in \{0,\frac{1}{2}\}$, subtracting the shifted weight-$0$ modular function $\frac{1}{4}\frac{\Theta_{m/2}(\beta/(2m); q)}{\eta(\tau)} f_{(1/2),b_B,\mp 1/40}(q)$ annihilates all $4 \mid \ell$ instantons identically, and a rigorous Meinardus--Cauchy contour proof shows that the $\ell = \pm 1$ mode oscillates at the Gieseking hyperbolic volume $v_3 = D(e^{i\pi/3}) = 1.0149416\ldots$, forcing infinitely many sign changes along $q = e^{-x}$.
+\item \emph{Weak-Nahm counterexamples and all-rank extension (Theorem~\ref{thm:Np-family}, Corollary~\ref{cor:all-rank}):} By Capelli irreducibility, a four-line all-$(a,v)$ Galois proof, and a Meinardus vertical-line strict-concavity and Envelope Theorem argument ($\operatorname{Im} V_p = -D(z_*(\theta_p)) > 0$), the integer matrices $N_p := \Dlift_{p^2, p}((2))$ ($p \ge 3$, $\det = 4p^2 - 3$) satisfy weak Bloch-torsion yet admit no modular shift $b \in \Q^3$. Direct summation with $I_{r-3}$ and an exact odd-Bernoulli Euler--Maclaurin identity extend both Theorems~\ref{thm:matrix-duality-fail} and~\ref{thm:Np-family} unconditionally to every rank $r \ge 3$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Literature Context, and Main Results}\label{sec:intro}
+
+For a symmetric positive-definite rational matrix $M \in \Sym_r(\Q)_{>0}$, a linear shift vector $b \in \Q^r$, and a scalar $c \in \C$, the rank-$r$ \emph{Nahm sum} is defined for $|q| < 1$ ($q = e^{2\pi i \tau}$, $\tau \in \Hh$) by
+\begin{equation}\label{eq:nahm-def}
+S_{M,b}(q) := \sum_{\bn \in \Z_{\ge 0}^r} \frac{q^{\frac{1}{2}\bn^\top M \bn + b^\top \bn}}{(q;q)_{\bn}},
+\qquad f_{M,b,c}(\tau) := q^c S_{M,b}(q),
+\end{equation}
+where $(a;q)_n := \prod_{j=0}^{n-1}(1 - a q^j)$, $(q;q)_{\bn} := \prod_{i=1}^r (q;q)_{n_i}$, and $(q;q)_\infty := \prod_{j=1}^\infty (1 - q^j)$. Nahm's conjecture~\cite{Nahm2007,Zagier2007} relates the modularity of $f_{M,b,c}(\tau)$ to torsion elements in the Bloch group $\Bgrp(\overline{\Q})$ built from solutions $z = (z_1,\dots,z_r)^\top \in (\C \setminus \{0,1\})^r$ of \emph{Nahm's equation}
+\begin{equation}\label{eq:nahm-eq}
+1 - z_i = \prod_{j=1}^r z_j^{M_{ij}} \qquad (i = 1, \dots, r).
+\end{equation}
+More precisely, Calegari, Garoufalidis, and Zagier~\cite{CGZ2023} distinguish three properties of $M \in \Sym_r(\Q)_{>0}$:
+\begin{enumerate}[(a)]
+\item \emph{Strong Bloch-torsion:} every complex solution $z$ of~\eqref{eq:nahm-eq} satisfies $\xi(z) := \sum_{i=1}^r [z_i] \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$.
+\item \emph{Weak Bloch-torsion:} the unique positive real solution $z^{(+)} \in (0,1)^r$ of~\eqref{eq:nahm-eq} satisfies $\xi(z^{(+)}) \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$.
+\item \emph{Modularity:} there exist $b \in \Q^r$ and $c \in \Q$ such that $f_{M,b,c}(\tau)$ is a modular function on a congruence subgroup of $\SL_2(\Z)$.
+\end{enumerate}
+Calegari--Garoufalidis--Zagier~\cite{CGZ2023} proved the forward implication $\text{(c)} \Rightarrow \text{(b)}$ unconditionally, while already Vlasenko and Zwegers~\cite{VlasenkoZwegers2011} (see also~\cite[\S 11.1]{CGZ2023}) showed that $\text{(c)} \Rightarrow \text{(a)}$ fails via rank-$2$ rational matrices and a rank-$4$ integer matrix whose Nahm variety has a second irreducible component carrying a non-torsion Bloch class. Conversely, the implication $\text{(b)} \Rightarrow \text{(c)}$ is also known to fail for individual matrices~\cite{VlasenkoZwegers2011,CGZ2023}, although classifying obstructions across \emph{all} rational shifts $b \in \Q^r$ simultaneously—especially for infinite integer families—remained elusive.
+
+Along the radial ray $q = e^{-x}$ ($x \to 0^+$), Euler--Maclaurin and saddle-point asymptotics around $z^{(+)} \in (0,1)^r$~\cite{Zagier2007,GaroufalidisZagier2021,CGZ2023} produce the all-orders expansion
+\begin{equation}\label{eq:radial-asymp}
+\log S_{M,b}(e^{-x}) \sim \frac{\pi^2 \ceff(M)}{6x} + \log\Lambda_{M,b} + \sum_{k=1}^{\infty} c_k(M,b)\, x^k,
+\end{equation}
+where $\ceff(M) := \frac{6}{\pi^2}\sum_{i=1}^r L(1 - z_i^{(+)})$ is the effective central charge, $L(t) := \Li_2(t) + \frac{1}{2}\log(t)\log(1-t)$ is the Rogers dilogarithm, and $\Lambda_{M,b} := \prod_{i=1}^r (z_i^{(+)})^{b_i}/\sqrt{\det(M\diag(1-z^{(+)}) + \diag(z^{(+)}))}$. Because $q^c = e^{-cx}$, modularity of $f_{M,b,c}(\tau)$ on any finite-index subgroup of $\SL_2(\Z)$ forces $\ceff(M) \in \Q$, $c = c_1(M,b) \in \Q$, and $c_k(M,b) = 0$ for all $k \ge 2$ (Lemma~\ref{lem:finite-index-mod}). In the language of $3$D $\mathcal{N}=2$ abelian Chern--Simons--matter half-indices, $3$-manifold $q$-series invariants $F_K(q)$, and \'Ecalle resurgence, the matrices $M_m$ and $N_p$ constructed below exhibit a sharp non-perturbative obstruction: along their rational shift lines $S = 1$, every perturbative loop invariant around the positive real vacuum vanishes identically ($c_k = 0$ for all $k \ge 2$), yet modularity is broken across the Stokes wall by a non-perturbative complex flat connection whose action carries the exact regular ideal tetrahedron / Gieseking manifold volume $v_3 = \operatorname{Cl}_2(\pi/3) = 1.0149416\ldots$ (half the figure-eight knot complement volume $2v_3$).
+
+\subsection{Triple-level vs.\ matrix-level Zagier duality}\label{subsec:duality-history}
+
+Observing that Nahm's equation~\eqref{eq:nahm-eq} and the Bloch-torsion property are invariant under $M \mapsto M^{-1}$ via $z_i^* = 1 - z_i$ (mapping $[z_i] \mapsto [1-z_i] = -[z_i]$ in $\Bgrp(\overline{\Q})$ and $\ceff(M^{-1}) = r - \ceff(M)$), Zagier~\cite[\S II.3B(f), p.~50]{Zagier2007} proposed a \emph{triple-level duality conjecture}: if $f_{A,b,c}$ is modular, then its dual triple
+\begin{equation}\label{eq:zagier-dual-triple}
+(A^*, b^*, c^*) := \left(A^{-1},\; A^{-1}b,\; \tfrac{1}{2}b^\top A^{-1} b - \tfrac{r}{24} - c\right)
+\end{equation}
+should also define a modular function. Zagier~\cite[Eq.~(38)]{Zagier2007} observed an asymptotic duality relation at $q = 1$ under~\eqref{eq:zagier-dual-triple}, Hakimoglu-Brown~\cite[Proposition~19.1]{HakimogluBrown2026Rank2} established exact rank-$2$ coefficient transport through fifth order, and the companion preprint~\cite{Helminen2026PerturbativeDuality} proves $c_k(A^*, b^*) = (-1)^k c_k(A,b)$ for all ranks $r \ge 1$ and all orders $k \ge 2$ via Weyl-operator conjugation of the deformed $q$-difference system, confirming duality to all perturbative orders at $q = 1$. In rank~$2$, every modular matrix classified by Zagier~\cite{Zagier2007}, Vlasenko--Zwegers~\cite{VlasenkoZwegers2011}, and Wang~\cite{Wang2024Rank2} has a modular dual; indeed, Hakimoglu-Brown's exhaustive symmetric rank-$2$ classification~\cite[Theorem~1.1, Table~1]{HakimogluBrown2026Rank2} shows that the split products, the rational-point family ($a \mapsto a/(2a-1)$), and the twelve exceptional matrices (forming six inverse pairs up to coordinate exchange) all close under matrix inversion, which---subject to that classification---establishes that rank~$3$ is the sharp minimal rank for matrix-level duality failure. In rank~$3$, Wang~\cite{Wang2024Rank3} and Shi--Wang~\cite{ShiWang2026} established modularity for every defined dual of Zagier's twelve rank-$3$ examples.
+
+Recently, the \emph{triple-level} form of Zagier's duality conjecture was disproved, and an independent all-shifts non-modularity example was established in rank~$12$:
+\begin{itemize}
+\item Wang~\cite[Theorem~1.5]{Wang2024Counterexamples} constructed a rank-$4$ dual pair $(A, A^\star)$ with $A^\star = A^{-1} \in \Sym_4(\Z)_{>0}$ (and also refuted Mizuno's symmetrizable conjecture~\cite{Mizuno2024}), showing that two modular triples $(A, B_i, \frac{1}{16})$ map under~\eqref{eq:zagier-dual-triple} to non-modular mixed-weight combinations for $A^\star$.
+\item Cao and Wang~\cite[\S 6.3]{CaoWang2024} constructed a rank-$3$ non-integer pair $(A_{\mathrm{CW}}, A_{\mathrm{CW}}^\star)$ ($A_{\mathrm{CW}}, A_{\mathrm{CW}}^\star \notin \Z^{3\times 3}$) breaking triple-level duality on two specific shifts.
+\item Guo~\cite[Theorem~1.1, Lemma~2.1]{Guo2026} constructed a rank-$12$ integral matrix (equivalent after coordinate permutation to a Durfee lift $\Dlift_{576, 24u}(I_{10})$) satisfying \emph{strong} Bloch-torsion at every complex Nahm solution, ruled out modularity for every rational shift $b \in \Q^{12}$ using Durfee summation and finite Fourier projection, and exhibited a modular linear combination of two individual shifts ($\mu = 2$). Guo's theorem treats the original matrix and does not establish modularity of its inverse (whose lift parameters retain characteristic denominator~$24$).
+\end{itemize}
+Crucially, however, \emph{none} of Wang~\cite{Wang2024Counterexamples}, Cao--Wang~\cite{CaoWang2024}, or Guo~\cite{Guo2026} broke \emph{matrix-level} Zagier duality---the assertion that
+\begin{equation}\label{eq:matrix-level-duality}
+\bigl(\exists\, b \in \Q^r \text{ such that } A \text{ is modular at } b\bigr)
+\iff
+\bigl(\exists\, b^* \in \Q^r \text{ such that } A^{-1} \text{ is modular at } b^*\bigr).
+\end{equation}
+Indeed, Cao and Wang subsequently proved that Wang's $A^\star$ \emph{is} modular on at least five rational shift loci including the $1$-parameter family $(0, b, -b, 0)^\top$~\cite[Table~2, \S 3.1]{CaoWang2025}, and that $A_{\mathrm{CW}}$ \emph{is} modular on $(c, -c, 0)^\top$ and three sporadic pairs~\cite[\S\S 6.1--6.2]{CaoWang2024}.
+
+\subsection{Statement of main theorems}\label{subsec:main-results}
+
+We work with the rank-$(r+2)$ \emph{Durfee-rectangle lifting operator} (whose $r = 1$ form underlying all rank-$3$ matrices below goes back to Zagier~\cite[Table~3, Examples~1--3]{Zagier2007}, Wang~\cite[Lemma~4.1]{Wang2024Rank3}, Cao--Wang~\cite[eq.~(3.1)]{CaoWang2026}, and Shi--Wang~\cite[\S 3.1]{ShiWang2026}, while its higher-rank collapse appears in Guo~\cite[Lemma~2.1]{Guo2026} and the general duality commutation~\eqref{eq:durfee-inv} is developed in~\cite{Helminen2026DurfeeLift}): for $B \in \Sym_r(\Q)_{>0}$, $a \in \Q_{>1/2}$, and $v \in \Q^r$ satisfying $\gamma := a(2a - 1) - v^\top B^{-1} v > 0$,
+\begin{equation}\label{eq:durfee-def}
+\Dlift_{a,v}(B) :=
+\begin{pmatrix}
+B + \frac{1}{a} v v^\top & v & -v \\
+v^\top & a & 1 - a \\
+-v^\top & 1 - a & a
+\end{pmatrix}
+\in \Sym_{r+2}(\Q)_{>0}.
+\end{equation}
+Let $\psi(q) := \sum_{n=0}^{\infty} q^{n(n+1)/2} = (q^2;q^2)_\infty/(q;q^2)_\infty$ be Ramanujan's theta function, and let $G(q) := S_{(2),0}(q)$ and $H(q) := S_{(2),1}(q)$ denote the Rogers--Ramanujan series. Our first theorem uncovers an unconditional quarter-period cancellation mechanism for every half-integer parity lift ($v \in \frac{a}{2}\Z^r$).
+
+\begin{theorem}[Universal Quarter-Period Cancellation]\label{thm:quarter-period}
+Let $B \in \Sym_r(\Q)_{>0}$, $a \in \Q_{>1/2}$, and $v \in \frac{a}{2}\Z^r$ with $\gamma = a(2a - 1) - v^\top B^{-1} v > 0$. Then for every $b_B \in \Q^r$, the quarter-period shift $b = (b_B + \frac{v}{4},\; \frac{a}{4},\; -\frac{a}{4})^\top$ satisfies the exact $q$-series identity
+\begin{equation}\label{eq:quarter-period-id}
+S_{\Dlift_{a,v}(B),\, (b_B + \frac{v}{4},\, \frac{a}{4},\, -\frac{a}{4})}(q)
+= \frac{\psi(q^{a/4})}{(q;q)_\infty}\, S_{B, b_B}(q)
+\qquad (|q| < 1).
+\end{equation}
+In particular, whenever $q^{c_B} S_{B, b_B}(q)$ is a modular function on a congruence subgroup of $\SL_2(\Z)$, so is $q^{c_B + \frac{a}{32} - \frac{1}{24}} S_{\Dlift_{a,v}(B),\, (b_B + \frac{v}{4},\, \frac{a}{4},\, -\frac{a}{4})}(q)$.
+\end{theorem}
+
+Theorem~\ref{thm:quarter-period} has three immediate consequences (detailed in Section~\ref{sec:quarter-period}):
+\begin{enumerate}[(i)]
+\item For the integer rank-$3$ matrix $N_2 := \Dlift_{4,2}((2)) = \bigl(\begin{smallmatrix} 3 & 2 & -2 \\ 2 & 4 & -3 \\ -2 & -3 & 4 \end{smallmatrix}\bigr)$ ($\det = 13$), $S_{N_2, (\frac{1}{2}, 1, -1)}(q) = \frac{\psi(q)}{(q;q)_\infty} G(q)$ and $S_{N_2, (\frac{3}{2}, 1, -1)}(q) = \frac{\psi(q)}{(q;q)_\infty} H(q)$ are modular, yet Nahm's equation for $N_2$ has a second irreducible component $z_1^2 - z_1 + 1 = 0$ whose Bloch class $[e^{\pm i\pi/3}]$ has nonzero Bloch--Wigner volume $D(e^{\pm i\pi/3}) = \pm v_3 = \pm 1.0149416\ldots$. Alongside Vlasenko--Zwegers's rank-$2$ rational and rank-$4$ integer examples~\cite[\S 4]{VlasenkoZwegers2011}, $N_2$ is the \emph{first rank-$3$ integer} counterexample to $\text{(c)} \Rightarrow \text{(a)}$, and it explains why Cao--Wang~\cite[Theorems~1.1--1.2]{CaoWang2026} (who treated $A_1 \in \{1, \frac{1}{2}\}$ for arbitrary shifts $\nu$) missed $A_1 = 2$: at $A_1 = 2$, $\nu = 0$ is an $\infty$-loop non-modular masquerader, whereas modularity emerges precisely on the quarter-period locus $\nu \in \frac{1}{4} + \frac{1}{2}\Z$.
+\item The two rank-$4$ half-integer parity lifts $\Dlift_{2,(-1,-1)}(\diag(2,2))$ and $\Dlift_{2,(-1,1)}(\diag(1,2))$ (which are $\infty$-loop non-modular at $b = 0$~\cite{Helminen2026DurfeeLift}, along with all ten half-integer parity lifts in~\cite[Table~3]{Helminen2026DurfeeLift}) become unconditionally modular at $\beta = a/4 = \frac{1}{2}$, yielding $\frac{\psi(q^{1/2})}{(q;q)_\infty} G(q)^2$ and $\frac{\psi(q^{1/2})}{(q;q)_\infty}(-q^{1/2};q)_\infty G(q)$ respectively (Remark~\ref{rem:N2}).
+\item Every dual matrix $M_m^{-1}$ in Theorem~\ref{thm:matrix-duality-fail} below has $v^*/a^* = -\frac{1}{2}$ and is therefore unconditionally modular at $b^*(b_B^*)$ ($b_B^* \in \{0,1\}$).
+\end{enumerate}
+
+Our flagship result disproves matrix-level Zagier duality~\eqref{eq:matrix-level-duality} unconditionally on an infinite family of positive-definite integer rank-$3$ matrices.
+
+\begin{theorem}[Matrix-Level Disproof of Zagier's Duality Conjecture]\label{thm:matrix-duality-fail}
+For every odd integer $m \ge 1$, define the positive-definite symmetric integer matrix
+\begin{equation}\label{eq:Mm-def}
+M_m := \Dlift_{8m, 2m}((1/2)) =
+\begin{pmatrix}
+\frac{m+1}{2} & 2m & -2m \\
+2m & 8m & 1 - 8m \\
+-2m & 1 - 8m & 8m
+\end{pmatrix}
+\in \Sym_3(\Z)_{>0},
+\qquad \det(M_m) = \frac{15m - 1}{2}.
+\end{equation}
+Then:
+\begin{enumerate}[(a)]
+\item \emph{Modularity of the dual $M_m^{-1}$:} The inverse $M_m^{-1} = \Dlift_{\frac{8m}{15m-1}, -\frac{4m}{15m-1}}((2))$ satisfies
+\begin{equation}\label{eq:Mm-inv-mod}
+S_{M_m^{-1},\, b^*(0)}(q) = \frac{\psi(q^{\frac{2m}{15m-1}})}{(q;q)_\infty}\, G(q),
+\qquad
+S_{M_m^{-1},\, b^*(1)}(q) = \frac{\psi(q^{\frac{2m}{15m-1}})}{(q;q)_\infty}\, H(q),
+\end{equation}
+at $b^*(b_B^*) := (b_B^* - \frac{m}{15m-1},\; \frac{2m}{15m-1},\; -\frac{2m}{15m-1})^\top$, hence $M_m^{-1}$ is modular on a congruence subgroup of $\SL_2(\Z)$.
+\item \emph{Universal non-modularity of $M_m$ across all rational shifts:} There exist \emph{no} $b \in \Q^3$, $c \in \C$, $k \in \frac{1}{2}\Z$, finite-index subgroup $\Gamma \subset \SL_2(\Z)$ (congruence or non-congruence), and finite-order multiplier $\chi$ such that $q^c S_{M_m, b}(q)$ is a weakly holomorphic modular form of weight~$k$ on $\Gamma$ with multiplier $\chi$.
+\item \emph{Non-Euler and Bloch structure:} For every odd $m \ge 3$, $M_m$ is strictly non-Euler (both $\diag(M_m)$ and $\diag(M_m^{-1})$ avoid $\{1, \frac{1}{2}\}$), with minimal non-Euler member $M_3$ ($\det = 22$) and minimal integer member $M_1$ ($\det = 7$). Moreover, $M_m$ satisfies the weak Bloch-torsion condition ($\ceff(M_m) = \frac{8}{5}$, $\xi(z^{(+)}) = [\frac{3-\sqrt{5}}{2}] \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$), while the non-torsion Gieseking component $z_1 = e^{\pm i\pi/3}$ of Nahm's equation drives the dominant $\ell = \pm 1$ instanton oscillation $\cos(\frac{v_3}{x} + \phi)$ that obstructs modularity for every $b \in \Q^3$.
+\end{enumerate}
+\end{theorem}
+
+Replacing the base $B = (1/2)$ ($v/a = \frac{1}{4}$) by $B = (2)$ ($v/a = \frac{1}{p}$, $p \ge 3$) yields a second infinite integer family of weak-Nahm counterexamples across all rational shifts, separating cleanly from the modular quarter-period boundary case $N_2$ ($p = 2$, $\det = 13$).
+
+\begin{theorem}[Infinite Integer Weak-Nahm Counterexample Family $N_p$]\label{thm:Np-family}
+For every integer $p \ge 3$, define the strictly non-Euler positive-definite integer matrix
+\begin{equation}\label{eq:Np-def}
+N_p := \Dlift_{p^2, p}((2)) =
+\begin{pmatrix}
+3 & p & -p \\
+p & p^2 & 1 - p^2 \\
+-p & 1 - p^2 & p^2
+\end{pmatrix}
+\in \Sym_3(\Z)_{>0},
+\qquad \det(N_p) = 4p^2 - 3.
+\end{equation}
+Then $N_p$ satisfies weak Bloch-torsion ($\ceff(N_p) = \frac{7}{5}$, $\xi(z^{(+)}) = [\frac{\sqrt{5}-1}{2}] \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$), yet there exist \emph{no} $b \in \Q^3$, $c \in \C$, $k \in \frac{1}{2}\Z$, finite-index subgroup $\Gamma \subset \SL_2(\Z)$, and finite-order multiplier $\chi$ for which $q^c S_{N_p, b}(q)$ is a weakly holomorphic modular form of weight~$k$ on $\Gamma$ with multiplier $\chi$.
+\end{theorem}
+
+\begin{corollary}[Unconditional Extension to Every Rank $r \ge 3$]\label{cor:all-rank}
+For every integer $r \ge 3$, every odd integer $m \ge 1$, and every integer $p \ge 3$, let $M_m^{(r)} := M_m \oplus I_{r-3}$ and $N_p^{(r)} := N_p \oplus I_{r-3}$ in $\Sym_r(\Z)_{>0}$. Then $(M_m^{(r)})^{-1} = M_m^{-1} \oplus I_{r-3}$ is modular on a congruence subgroup, whereas neither $M_m^{(r)}$ nor $N_p^{(r)}$ admits any modular shift $b \in \Q^r$ on any finite-index subgroup of $\SL_2(\Z)$ with finite-order multiplier.
+\end{corollary}
+
+Table~\ref{tab:landscape} situates our results precisely within the existing literature on Nahm's conjecture and Zagier duality.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of prior counterexamples and the integer families proved in this paper.}
+\label{tab:landscape}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Reference / Matrix & Rk & $\Z$? & $A^{-1}$ mod.? & $A$ mod.? & Phenomenon \\
+\midrule
+Vlasenko--Zwegers~\cite{VlasenkoZwegers2011} & $2, 4$ & No / Yes & Yes & Yes & Breaks $\text{(c)} \Rightarrow \text{(a)}$ \\
+Wang~\cite{Wang2024Counterexamples} & $4$ & $A^\star \in \Z^{4\times 4}$ & Yes & Yes~\cite{CaoWang2025} & Triple-level duality break \\
+Cao--Wang~\cite{CaoWang2024} & $3$ & No & Yes & Yes~\cite{CaoWang2024} & Triple-level duality break \\
+Guo~\cite{Guo2026} & $12$ & Yes & ? & \textbf{No} ($\forall b \in \Q^{12}$) & Strong-Bloch all-shifts, $\mu = 2$ \\
+$N_2 = \Dlift_{4,2}((2))$ & $3$ & Yes ($\det 13$) & ? & Yes (Thm.~\ref{thm:quarter-period}) & 1st rank-$3$ $\Z$ break of $\text{(c)} \Rightarrow \text{(a)}$ \\
+$M_m = \Dlift_{8m,2m}((1/2))$ & $3$ & Yes (odd $m$) & Yes (Thm.~\ref{thm:quarter-period}) & \textbf{No} ($\forall b \in \Q^3$) & \textbf{Matrix-level duality disproof} \\
+$N_p = \Dlift_{p^2,p}((2))$ & $3$ & Yes ($p \ge 3$) & ? & \textbf{No} ($\forall b \in \Q^3$) & Infinite $\Z$ weak-Nahm failure \\
+$M_m \oplus I_{r-3}$, $N_p \oplus I_{r-3}$ & $\ge 3$ & Yes & Yes ($M_m$) & \textbf{No} ($\forall b \in \Q^r$) & All-rank extension (Cor.~\ref{cor:all-rank}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{General Modularity Obstructions, Durfee Collapse, and the Meinardus Integral}\label{sec:prelim}
+
+We begin with three general lemmas that isolate the modular, $q$-series, and saddle-point machinery used throughout Sections~\ref{sec:quarter-period}--\ref{sec:all-rank}.
+
+\begin{lemma}[Finite-Index Modularity Forces $k = 0$, $c = c_1 \in \Q$, and Constant-Sign Cusp Decay]\label{lem:finite-index-mod}
+Let $M \in \Sym_r(\Q)_{>0}$, $b \in \Q^r$, and $c \in \C$. Suppose that $f(\tau) := q^c S_{M,b}(q)$ ($q = e^{2\pi i \tau}$) is a weakly holomorphic modular form of weight $k \in \frac{1}{2}\Z$ on a finite-index subgroup $\Gamma \subset \SL_2(\Z)$ with a finite-order multiplier system $\chi$ (meaning that $\chi(\gamma)^N = 1$ for all $\gamma \in \Gamma$ for a single integer $N \ge 1$). Then:
+\begin{enumerate}[(i)]
+\item $k = 0$, $c = c_1(M,b) \in \Q$, and $c_j(M,b) = 0$ for all $j \ge 2$.
+\item Let $f_0^{\mathrm{mod}}(\tau)$ be any weakly holomorphic modular function of weight~$0$ on a finite-index subgroup $\Gamma_0 \subset \SL_2(\Z)$ with a finite-order multiplier $\chi_0$ (likewise of uniformly bounded order) such that $f_0^{\mathrm{mod}}(\frac{ix}{2\pi}) \in \R$ for all $x > 0$. If $g(\tau) := f(\tau) - f_0^{\mathrm{mod}}(\tau)$ is not identically zero, then $g(\frac{ix}{2\pi})$ has constant sign for all sufficiently small $x > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $N \ge 1$ be a common order for the values of $\chi$ ($\chi(\gamma)^N = 1$ for all $\gamma \in \Gamma$), and set $L := 4N \in 4N\Z_{>0}$. Then $f^L$ has even integral weight $Lk$ and trivial character on $\Gamma$ (raising to the $4N$-th power eliminates both $\chi$ and any half-integral automorphy sign). Choose $D\in\Z_{\ge1}$ such that every exponent of $S_{M,b}$ lies in $\frac1D\Z$, and $W\ge1$ such that $T^{WD}\in\Gamma$. The period $WD$ of $f^L$ gives $e^{2\pi i LcWD}=1$, hence $c\in\Q$.
+
+Put $S=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and $h(\tau')=(\tau')^{-k}f(-1/\tau')$. For a cusp width $w$ with $T^w\in S^{-1}\Gamma S$, the function $h^L$ is $w$-periodic and meromorphic at $i\infty$. Thus $h(\tau'+w)=\zeta h(\tau')$ for a constant $\zeta$ with $\zeta^L=1$, by analytic continuation from any point where $h\ne0$. With $w_0=Lw$, $h$ is periodic and meromorphic at the cusp since its $L$th power is. This yields
+\begin{equation}\label{eq:cusp-laurent}
+h(\tau') = \sum_{n = n_0}^{\infty} d_n\, e^{\frac{2\pi i n \tau'}{w_0}} \qquad (d_{n_0} \neq 0,\; n_0 \in \Z).
+\end{equation}
+Evaluating at $\tau = \frac{ix}{2\pi}$ ($x > 0$, so $\tau' = -1/\tau = \frac{2\pi i}{x}$) gives
+\[
+f\!\left(\frac{ix}{2\pi}\right) = \left(\frac{2\pi i}{x}\right)^k d_{n_0}\, e^{-\frac{4\pi^2 n_0}{w_0 x}}\left(1 + O\!\left(e^{-\frac{4\pi^2}{w_0 x}}\right)\right) \qquad (x \to 0^+).
+\]
+On the other hand, since $M \in \Sym_r(\Q)_{>0}$ and $b \in \Q^r \subset \R^r$, every term of $S_{M,b}(e^{-x})$ is strictly positive and~\eqref{eq:radial-asymp} gives
+\[
+\log f\!\left(\frac{ix}{2\pi}\right) = \frac{\pi^2 \ceff(M)}{6x} + \log\Lambda_{M,b} + \bigl(c_1(M,b) - c\bigr)x + \sum_{j=2}^{\infty} c_j(M,b)\,x^j
+\]
+with no $\log x$ term. Comparing the two asymptotic expansions as $x \to 0^+$ yields $k = 0$, $c = c_1(M,b) \in \Q$, and $c_j(M,b) = 0$ for all $j \ge 2$, proving~(i).
+
+For~(ii), $k=0$ makes both multipliers characters, so $\Gamma_2:=\ker\chi\cap\ker\chi_0$ has finite index in $\SL_2(\Z)$. Both $f$ and $f_0^{\mathrm{mod}}$ are strictly invariant of weight~$0$ under $\Gamma_2$, so $g = f - f_0^{\mathrm{mod}}$ admits a convergent cusp-$0$ expansion of the form~\eqref{eq:cusp-laurent} with $k = 0$ and some cusp width $w_2 \in \Z_{\ge 1}$:
+\[
+g\!\left(\frac{ix}{2\pi}\right) = d_{n_0}' e^{-\frac{4\pi^2 n_0'}{w_2 x}}\left(1 + O\!\left(e^{-\frac{4\pi^2}{w_2 x}}\right)\right) \qquad (x \to 0^+,\; d_{n_0}' \neq 0).
+\]
+Because $f(\frac{ix}{2\pi}) = e^{-cx} S_{M,b}(e^{-x}) \in \R$ and $f_0^{\mathrm{mod}}(\frac{ix}{2\pi}) \in \R$ for all $x > 0$, we have $d_{n_0}' \in \R \setminus \{0\}$, so $\sgn g(\frac{ix}{2\pi}) = \sgn(d_{n_0}')$ for all sufficiently small $x > 0$.
+\end{proof}
+
+Next, we record the exact Durfee-rectangle collapse, its Poisson instanton expansion, and the shifted unary theta subtraction that cancels all $p \mid \ell$ modes identically for arbitrary $\beta \in \Q$. Given $a > 0$ and $s \in \R$, define the shifted unary theta function
+\begin{equation}\label{eq:theta-def}
+\Theta_a(s; q) := \sum_{k \in \Z} q^{\frac{a}{2}(k + s)^2} \qquad (|q| < 1).
+\end{equation}
+For $B \in \Sym_r(\Q)_{>0}$, $b_B \in \Q^r$, and a phase vector $\omega = (\omega_1,\dots,\omega_r) \in \C^r$ with $|\omega_j| = 1$, define the twisted Nahm sum
+\begin{equation}\label{eq:twisted-nahm}
+S_{B, b_B}^{(\omega)}(q) := \sum_{\bn \in \Z_{\ge 0}^r} \left(\prod_{j=1}^r \omega_j^{n_j}\right) \frac{q^{\frac{1}{2}\bn^\top B \bn + b_B^\top \bn}}{(q;q)_{\bn}}.
+\end{equation}
+
+\begin{proposition}[Universal Durfee Collapse, Duality, and Shifted-Theta Annihilation]\label{prop:durfee-collapse}
+Let $M = \Dlift_{a,v}(B)$ be as in~\eqref{eq:durfee-def} with $\gamma = a(2a - 1) - v^\top B^{-1} v > 0$.
+\begin{enumerate}[(a)]
+\item \emph{Determinant, positivity, and inversion:} One has $M \succ 0$, $\det(M) = \det(B)\,\gamma/a$, and
+\begin{equation}\label{eq:durfee-inv}
+\Dlift_{a,v}(B)^{-1} = \Dlift_{a^*, v^*}(B^{-1}), \qquad
+a^* := \frac{a^2}{\gamma}, \qquad v^* := -\frac{a}{\gamma} B^{-1} v.
+\end{equation}
+The positive saddle of~\eqref{eq:nahm-eq} is $z^{(+)} = (z_B^{(+)}, \frac{1}{1+\rho}, \frac{\rho}{1+\rho})$ with $\rho := (\prod_{j=1}^r (z_{B,j}^{(+)})^{v_j})^{1/a}$, yielding $\ceff(M) = \ceff(B) + 1$ and $\xi(z^{(+)}) = \xi(z_B^{(+)}) \in \Bgrp(\overline{\Q})$.
+\item \emph{Exact collapse at $S = 1$:} Parametrize $b = (b_1^\top, b_{r+1}, b_{r+2})^\top \in \Q^{r+2}$ by
+\begin{equation}\label{eq:durfee-coords}
+b_{r+1} = \frac{S - 1}{2} + \beta, \qquad b_{r+2} = \frac{S - 1}{2} - \beta, \qquad b_1 = b_B + \frac{\beta}{a} v.
+\end{equation}
+When $S = 1$, for all $|q| < 1$,
+\begin{equation}\label{eq:durfee-S1}
+S_{M,b}(q) = \frac{q^{-\frac{\beta^2}{2a}}}{(q;q)_\infty}
+\sum_{\bn \in \Z_{\ge 0}^r} \frac{q^{\frac{1}{2}\bn^\top B \bn + b_B^\top \bn}}{(q;q)_{\bn}}\,
+\Theta_a\!\left(\frac{v^\top \bn + \beta}{a}; q\right).
+\end{equation}
+\item \emph{Poisson instanton expansion and exact $p \mid \ell$ annihilation:} Suppose $\frac{v}{a} = \frac{1}{p} w$ with $p \in \Z_{\ge 1}$ and $w \in \Z^r$, and let $\zeta_p := e^{2\pi i/p}$. Then for every $x > 0$ and $\beta \in \Q$,
+\begin{equation}\label{eq:poisson-diff}
+(e^{-x}; e^{-x})_\infty\, e^{-\frac{\beta^2}{2a}x}\, S_{M,b}(e^{-x})
+- \frac{1}{p}\Theta_{\frac{a}{p^2}}\!\left(\frac{p\beta}{a}; e^{-x}\right) S_{B, b_B}(e^{-x})
+= \sqrt{\frac{2\pi}{ax}} \sum_{\substack{\ell \in \Z \\ p \nmid \ell}}
+e^{\frac{2\pi i \ell \beta}{a}}\, e^{-\frac{2\pi^2 \ell^2}{ax}}\, S_{B, b_B}^{(\zeta_p^{\ell w})}(e^{-x}),
+\end{equation}
+where $\zeta_p^{\ell w} := (\zeta_p^{\ell w_1}, \dots, \zeta_p^{\ell w_r})$. Moreover, $c_k(M, b) = c_k(B, b_B)$ for all $k \ge 2$ and $c_1(M, b) = c_1(B, b_B) - \frac{1}{24} + \frac{\beta^2}{2a}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), write $M = \bigl(\begin{smallmatrix} P & Q \\ Q^\top & R \end{smallmatrix}\bigr)$ with $P := B + \frac{1}{a}vv^\top$, $Q := v(1,-1)$, and $R := \bigl(\begin{smallmatrix} a & 1-a \\ 1-a & a \end{smallmatrix}\bigr)$. Since $a > \frac{1}{2}$, we have $R \succ 0$ with $\det R = 2a - 1 > 0$ and $R^{-1} = \frac{1}{2a-1}\bigl(\begin{smallmatrix} a & a-1 \\ a-1 & a \end{smallmatrix}\bigr)$. Because $R^{-1}\binom{1}{-1} = \frac{1}{2a-1}\binom{1}{-1}$, the Schur complement of~$R$ is $S_R := P - Q R^{-1} Q^\top = B + (\frac{1}{a} - \frac{2}{2a-1})vv^\top = B - \frac{1}{a(2a-1)}vv^\top$. By the matrix determinant lemma, $\det S_R = \det(B)\bigl(1 - \frac{v^\top B^{-1}v}{a(2a-1)}\bigr) = \det(B)\frac{\gamma}{a(2a-1)} > 0$; since $B \succ 0$ and $S_R$ is a rank-$1$ downdate of~$B$, $S_R \succ 0$ (hence $M \succ 0$) and $\det M = (\det R)(\det S_R) = \det(B)\,\gamma/a$. By Sherman--Morrison, $S_R^{-1} = B^{-1} + \frac{1}{\gamma}B^{-1}vv^\top B^{-1} = B^{-1} + \frac{1}{a^*}v^*(v^*)^\top$, with $S_R^{-1}v = \frac{a(2a-1)}{\gamma}B^{-1}v$. Standard block-matrix inversion then gives $-S_R^{-1} Q R^{-1} = -\frac{a}{\gamma}B^{-1}v(1,-1) = (v^*, -v^*)$ and
+\[
+R^{-1} + R^{-1}Q^\top S_R^{-1} Q R^{-1}
+= \frac{1}{2a-1}\begin{pmatrix} a & a-1 \\ a-1 & a \end{pmatrix}
++ \frac{a\,v^\top B^{-1}v}{\gamma(2a-1)}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}
+= \begin{pmatrix} a^* & 1 - a^* \\ 1 - a^* & a^* \end{pmatrix},
+\]
+using $v^\top B^{-1}v = a(2a-1) - \gamma$ and $\frac{a}{2a-1} + \frac{a(a(2a-1)-\gamma)}{\gamma(2a-1)} = \frac{a^2}{\gamma} = a^*$, which proves~\eqref{eq:durfee-inv}. Finally, setting $z := (z_B^{(+)}, \frac{1}{1+\rho}, \frac{\rho}{1+\rho}) \in (0,1)^{r+2}$ with $\rho^a = \prod_{j=1}^r (z_{B,j}^{(+)})^{v_j}$, we verify $z_{r+1}^{v_i} z_{r+2}^{-v_i} \prod_{j=1}^r (z_{B,j}^{(+)})^{v_i v_j / a} = \rho^{-v_i}\rho^{v_i} = 1$, whence $\prod_{j=1}^{r+2} z_j^{M_{ij}} = 1 - z_{B,i}^{(+)} = 1 - z_i$ for $1 \le i \le r$, while $\rho^a (\frac{1}{1+\rho})^a (\frac{\rho}{1+\rho})^{1-a} = \frac{\rho}{1+\rho} = 1 - z_{r+1}$ and $\rho^{-a}(\frac{1}{1+\rho})^{1-a}(\frac{\rho}{1+\rho})^a = \frac{1}{1+\rho} = 1 - z_{r+2}$. By uniqueness of the positive real Nahm solution in $(0,1)^{r+2}$ for $M \succ 0$, this is $z^{(+)}$, and $L(\frac{1}{1+\rho}) + L(1-\frac{1}{1+\rho}) = \frac{\pi^2}{6}$ gives $\ceff(M) = \ceff(B) + 1$, while $[z_{r+1}] + [z_{r+2}] = [\frac{1}{1+\rho}] + [1 - \frac{1}{1+\rho}] = 0$ in $\Bgrp(\overline{\Q})$.
+
+For~(b), write the summation vector as $(\bn, m_1, m_2) \in \Z_{\ge 0}^r \times \Z_{\ge 0}^2$ and set $k = m_1 - m_2 \in \Z$. Expanding the quadratic form and using $S = 1$ ($b_{r+1} = \beta$, $b_{r+2} = -\beta$, $b_1 = b_B + \frac{\beta}{a}v$) gives
+\[
+\frac{1}{2}(\bn, m_1, m_2) M (\bn, m_1, m_2)^\top + b^\top (\bn, m_1, m_2)
+= \frac{1}{2}\bn^\top B \bn + b_B^\top \bn + m_1 m_2 + \frac{a}{2}\!\left(k + \frac{v^\top \bn + \beta}{a}\right)^2 - \frac{\beta^2}{2a}.
+\]
+Summing over $m_1, m_2 \ge 0$ with fixed $k = m_1 - m_2$ via the bilateral Durfee-rectangle identity $\sum_{m_1 - m_2 = k} q^{m_1 m_2}/((q;q)_{m_1}(q;q)_{m_2}) = (q;q)_\infty^{-1}$~\cite{Andrews1976} immediately yields~\eqref{eq:durfee-S1}.
+
+For~(c), Poisson summation on $\Theta_a(s; e^{-x})$ ($x > 0$, $s \in \R$) gives
+\begin{equation}\label{eq:theta-poisson}
+\Theta_a(s; e^{-x}) = \sum_{k \in \Z} e^{-\frac{ax}{2}(k+s)^2}
+= \sqrt{\frac{2\pi}{ax}} \sum_{\ell \in \Z} e^{2\pi i \ell s}\, e^{-\frac{2\pi^2 \ell^2}{ax}}.
+\end{equation}
+Applying~\eqref{eq:theta-poisson} with $s = \frac{w^\top \bn}{p} + \frac{\beta}{a}$ and interchanging the absolutely convergent sums over $\bn$ and $\ell$ gives
+\[
+(e^{-x}; e^{-x})_\infty\, e^{-\frac{\beta^2}{2a}x}\, S_{M,b}(e^{-x})
+= \sqrt{\frac{2\pi}{ax}} \sum_{\ell \in \Z} e^{\frac{2\pi i \ell \beta}{a}}\, e^{-\frac{2\pi^2 \ell^2}{ax}}\, S_{B, b_B}^{(\zeta_p^{\ell w})}(e^{-x}).
+\]
+Applying~\eqref{eq:theta-poisson} again to $\frac{1}{p}\Theta_{a/p^2}(\frac{p\beta}{a}; e^{-x})$ gives
+\[
+\frac{1}{p}\Theta_{\frac{a}{p^2}}\!\left(\frac{p\beta}{a}; e^{-x}\right)
+= \frac{1}{p}\sqrt{\frac{2\pi p^2}{ax}} \sum_{j \in \Z} e^{2\pi i j \frac{p\beta}{a}}\, e^{-\frac{2\pi^2 p^2 j^2}{ax}}
+= \sqrt{\frac{2\pi}{ax}} \sum_{j \in \Z} e^{\frac{2\pi i (pj)\beta}{a}}\, e^{-\frac{2\pi^2 (pj)^2}{ax}},
+\]
+which matches the $\ell = pj$ sub-sum identically because $\zeta_p^{(pj) w^\top \bn} = 1$. Subtracting yields~\eqref{eq:poisson-diff}. Since every $\ell \neq 0$ term in the Poisson sum is exponentially suppressed relative to $\ell = 0$ (as $|S_{B,b_B}^{(\zeta_p^{\ell w})}(e^{-x})| \le S_{B,b_B}(e^{-x})$ by the triangle inequality), taking logarithms in~\eqref{eq:durfee-S1} and using $\log(e^{-x}; e^{-x})_\infty = -\frac{\pi^2}{6x} - \frac{1}{2}\log\frac{x}{2\pi} + \frac{x}{24} + O(e^{-4\pi^2/x})$ produces $c_1(M,b) = c_1(B,b_B) - \frac{1}{24} + \frac{\beta^2}{2a}$ and $c_k(M,b) = c_k(B,b_B)$ for all $k \ge 2$.
+\end{proof}
+
+Our third preliminary lemma provides the exact Meinardus--Cauchy integral representation for rank-$1$ twisted Nahm sums and identifies the imaginary part of the saddle action with the Bloch--Wigner dilogarithm
+\begin{equation}\label{eq:bloch-wigner}
+D(z) := \operatorname{Im}\Li_2(z) + \arg(1 - z)\log|z| \qquad (z \in \C \setminus \{0,1\},\; \arg \in (-\pi,\pi]).
+\end{equation}
+
+\begin{lemma}[Exact Meinardus--Cauchy Integral and Bloch--Wigner Action Identity]\label{lem:meinardus}
+Let $A > 0$, $B \in \R$, $\alpha \in \R$, $x > 0$, and $c_0 > 0$. Then:
+\begin{enumerate}[(a)]
+\item \emph{Exact integral identity:}
+\begin{equation}\label{eq:meinardus-int}
+S_{(A), B}^{(e^{i\alpha})}(e^{-x})
+= \frac{1}{i\sqrt{2\pi A x}} \int_{c_0 - i\infty}^{c_0 + i\infty}
+\exp\!\left(\frac{(t + i\alpha - Bx)^2}{2Ax}\right)
+\frac{dt}{(e^{-t}; e^{-x})_\infty}.
+\end{equation}
+\item \emph{Euler--Maclaurin decomposition:} For $\operatorname{Re} t > 0$,
+\begin{equation}\label{eq:meinardus-em}
+\frac{\exp\!\left(\frac{(t + i\alpha - Bx)^2}{2Ax}\right)}{(e^{-t}; e^{-x})_\infty}
+= \exp\!\left(\frac{F(t)}{x} + G(t) + \frac{B^2 x}{2A} + R(t, x)\right),
+\end{equation}
+where
+\begin{equation}\label{eq:FG-def}
+F(t) := \frac{(t + i\alpha)^2}{2A} + \Li_2(e^{-t}),
+\qquad
+G(t) := -\frac{B}{A}(t + i\alpha) - \frac{1}{2}\log(1 - e^{-t}),
+\end{equation}
+and the remainder $R(t, x) := \sum_{m=1}^{\infty} \frac{e^{-mt}}{m}\bigl(\frac{1}{e^{mx} - 1} - \frac{1}{mx} + \frac{1}{2}\bigr)$ satisfies the uniform bound
+\begin{equation}\label{eq:R-bound}
+|R(t, x)| \le \frac{x}{12} \frac{e^{-\operatorname{Re} t}}{1 - e^{-\operatorname{Re} t}} \qquad (\operatorname{Re} t > 0,\; x > 0).
+\end{equation}
+\item \emph{Saddle equation and Bloch--Wigner identity:} Setting $z_* := 1 - e^{-t_*}$, the saddle equation $F'(t_*) = 0$ is equivalent to $t_* + i\alpha = -A\log z_*$, hence $1 - z_* = e^{i\alpha} z_*^A$. At such a saddle,
+\begin{equation}\label{eq:saddle-pref}
+\frac{e^{G(t_*)}}{\sqrt{A F''(t_*)}} = \frac{z_*^B}{\sqrt{A - (A - 1)z_*}}.
+\end{equation}
+Moreover, whenever $\arg(1 - z_*) = \alpha + A\arg z_* \in (-\pi, \pi)$ (with principal $\arg z_* \in (-\pi,\pi)$),
+\begin{equation}\label{eq:imF-bloch}
+\operatorname{Im} F(t_*) = -D(z_*) = D(\overline{z_*}).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), expand $(e^{-t}; e^{-x})_\infty^{-1} = \sum_{n=0}^{\infty} e^{-nt}/(e^{-x}; e^{-x})_n$ (absolutely convergent on $\operatorname{Re} t = c_0 > 0$). Substituting $u = t + i\alpha - Bx$ completes the square:
+\[
+\frac{u^2}{2Ax} - n(u - i\alpha + Bx) = \frac{(u - Axn)^2}{2Ax} - \frac{A}{2} x n^2 - B x n + i\alpha n.
+\]
+Along $t = c_0 + iy$ ($dt/i = dy$), the integrand decays as $e^{-y^2/(2Ax)}$, justifying Fubini's theorem and Cauchy contour shifting from $\operatorname{Re} u = c_0 - Bx$ to $\operatorname{Re} u = Axn$, where $\int_{-\infty}^\infty e^{-y^2/(2Ax)}\,dy = \sqrt{2\pi Ax}$. This gives~\eqref{eq:meinardus-int}.
+
+For~(b), on $\operatorname{Re} t > 0$ we have
+\[
+-\log(e^{-t}; e^{-x})_\infty = \sum_{k=0}^{\infty}\sum_{m=1}^{\infty} \frac{e^{-m(t + kx)}}{m}
+= \sum_{m=1}^{\infty} \frac{e^{-mt}}{m(1 - e^{-mx})}.
+\]
+Splitting $\frac{1}{1 - e^{-u}} = \frac{1}{u} + \frac{1}{2} + \bigl(\frac{1}{e^u - 1} - \frac{1}{u} + \frac{1}{2}\bigr)$ for $u = mx > 0$ produces~\eqref{eq:meinardus-em}--\eqref{eq:FG-def}. Since $0 \le \frac{1}{e^u - 1} - \frac{1}{u} + \frac{1}{2} \le \frac{u}{12}$ for all $u > 0$, summing $|e^{-mt}|/m \cdot (mx/12)$ yields~\eqref{eq:R-bound}.
+
+For~(c), $F'(t) = \frac{t + i\alpha}{A} + \log(1 - e^{-t})$ and $F''(t) = \frac{1}{A} + \frac{e^{-t}}{1 - e^{-t}}$. Setting $z_* = 1 - e^{-t_*}$ gives $t_* + i\alpha = -A\log z_*$, $e^{G(t_*)} = z_*^B z_*^{-1/2}$, and $A F''(t_*) = 1 + A\frac{1-z_*}{z_*} = \frac{A - (A-1)z_*}{z_*}$, confirming~\eqref{eq:saddle-pref}. Finally, using $\Li_2(1 - z_*) = \frac{\pi^2}{6} - \log(z_*)\log(1 - z_*) - \Li_2(z_*)$ and $\log(1 - z_*) = -t_* = i\alpha + A\log z_*$,
+\[
+F(t_*) = \frac{A}{2}(\log z_*)^2 + \frac{\pi^2}{6} - \log(z_*)(i\alpha + A\log z_*) - \Li_2(z_*)
+= \frac{\pi^2}{6} - \Li_2(z_*) - i\alpha\log z_* - \frac{A}{2}(\log z_*)^2.
+\]
+Writing $\log z_* = \log|z_*| + i\arg z_*$, we compute
+\[
+\operatorname{Im}\!\left(-i\alpha\log z_* - \frac{A}{2}(\log z_*)^2\right)
+= -(\alpha + A\arg z_*)\log|z_*| = -\arg(1 - z_*)\log|z_*|,
+\]
+and therefore $\operatorname{Im} F(t_*) = -\operatorname{Im}\Li_2(z_*) - \arg(1 - z_*)\log|z_*| = -D(z_*) = D(\overline{z_*})$.
+\end{proof}
+
+\section{Quarter-Period Cancellation, \texorpdfstring{$M_m^{-1}$}{Mm\^{}(-1)}, \texorpdfstring{$N_2$}{N2}, and Parity Lifts}\label{sec:quarter-period}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quarter-period}]
+Write $v = \frac{a}{2} w$ with $w \in \Z^r$, and set $\beta = \frac{a}{4}$ ($S = 1$) in Proposition~\ref{prop:durfee-collapse}(b). Then $b = (b_B + \frac{v}{4}, \frac{a}{4}, -\frac{a}{4})^\top$ and $\frac{\beta^2}{2a} = \frac{a}{32}$, so~\eqref{eq:durfee-S1} reads
+\[
+S_{\Dlift_{a,v}(B),\, b}(q) = \frac{q^{-\frac{a}{32}}}{(q;q)_\infty}
+\sum_{\bn \in \Z_{\ge 0}^r} \frac{q^{\frac{1}{2}\bn^\top B \bn + b_B^\top \bn}}{(q;q)_{\bn}}\,
+\Theta_a\!\left(\frac{w^\top \bn}{2} + \frac{1}{4}; q\right).
+\]
+We claim that $\Theta_a(\frac{N}{2} + \frac{1}{4}; q) = \Theta_a(\frac{1}{4}; q)$ for every integer $N \in \Z$. If $N = 2j$ is even, shifting $k \mapsto k - j$ in~\eqref{eq:theta-def} gives $\Theta_a(\frac{1}{4}; q)$. If $N = 2j + 1$ is odd, the involution $k \mapsto -k - j - 1$ maps $k + j + \frac{3}{4} \mapsto -(k + \frac{1}{4})$, leaving $(k + \frac{N}{2} + \frac{1}{4})^2$ invariant and again yielding $\Theta_a(\frac{1}{4}; q)$. Thus the theta factor pulls completely outside the $\bn$-sum! Finally,
+\[
+q^{-\frac{a}{32}}\,\Theta_a\!\left(\frac{1}{4}; q\right)
+= \sum_{k \in \Z} q^{\frac{a}{2}(k + \frac{1}{4})^2 - \frac{a}{32}}
+= \sum_{k \in \Z} q^{\frac{a}{4}k(2k + 1)}
+= \sum_{n = 0}^{\infty} q^{\frac{a}{8}n(n + 1)} = \psi(q^{a/4}),
+\]
+where the penultimate equality uses the bijection $k \ge 0 \leftrightarrow n = 2k$ (even) and $k = -j - 1 < 0 \leftrightarrow n = 2j + 1$ (odd). This proves~\eqref{eq:quarter-period-id}. Writing $a = u/v$ ($u, v \in \Z_{>0}$) and setting $\tau = 96v\,\tau'$ and $M := 2304uv$, the eta-quotient $h(\tau) := q^{a/32}\psi(q^{a/4})/\eta(\tau) = \eta(\frac{a}{2}\tau)^2/(\eta(\frac{a}{4}\tau)\eta(\tau)) = \eta(48u\tau')^2/(\eta(24u\tau')\eta(96v\tau'))$ satisfies the Newman--Gordon--Hughes modularity criteria~\cite{Newman1959,GordonHughes1993} on $\Gamma_0(M)$ ($\sum r_\delta = 0$, $\sum \delta r_\delta = 24(3u - 4v) \equiv 0$, $\sum (M/\delta)r_\delta = -24u \equiv 0 \pmod{24}$) with quadratic character $(\frac{uv}{\cdot})$ trivial on $\Gamma_1(M)$; conjugating back via $\tau = 96v\,\tau'$ shows that $h(\tau)$ is a weight-$0$ modular function with trivial character on the congruence subgroup $\Gamma(M) \subset \SL_2(\Z)$ for every $a \in \Q_{>0}$, and the modularity statement follows immediately.
+\end{proof}
+
+\begin{remark}[Modularity of $M_m^{-1}$, $N_2$, and parity lifts]\label{rem:N2}
+\leavevmode
+\begin{enumerate}[(1)]
+\item For $M_m = \Dlift_{8m, 2m}((1/2))$ with odd $m \ge 1$, Proposition~\ref{prop:durfee-collapse}(a) gives $\gamma = 8m(15m - 1)$ (from $8m(16m - 1) - 8m^2$), so $M_m^{-1} = \Dlift_{a^*, v^*}((2))$ with $a^* = \frac{8m}{15m-1}$ and $v^* = -\frac{4m}{15m-1}$. Since $\frac{v^*}{a^*} = -\frac{1}{2} \in \frac{1}{2}\Z$ for every $m$, Theorem~\ref{thm:quarter-period} immediately gives~\eqref{eq:Mm-inv-mod}, proving Theorem~\ref{thm:matrix-duality-fail}(a).
+\item Setting $B = (2)$, $a = 4$, $v = 2$ gives $N_2 = \Dlift_{4,2}((2))$ ($\det = 13$). Theorem~\ref{thm:quarter-period} proves that $S_{N_2, (\frac{1}{2}, 1, -1)}(q) = \frac{\psi(q)}{(q;q)_\infty} G(q)$ and $S_{N_2, (\frac{3}{2}, 1, -1)}(q) = \frac{\psi(q)}{(q;q)_\infty} H(q)$ are modular (after multiplying by $q^{1/15}$ and $q^{4/15}$, respectively, since $c_B + \frac{a}{32} - \frac{1}{24} = c_B + \frac{1}{12}$ with $c_B \in \{-\frac{1}{60}, \frac{11}{60}\}$). On the other hand, solving Nahm's equation~\eqref{eq:nahm-eq} for $N_2$ gives $z_2 + z_3 = 1$, $w^4 = z_1^2$ ($w := z_3/z_2$), and $1 - z_1 = z_1^3 w^{-2}$, hence $(1 - z_1)^2 = z_1^4$, which factors as
+\[
+(z_1^2 + z_1 - 1)(z_1^2 - z_1 + 1) = 0.
+\]
+On the second irreducible component $z_1 = e^{i\pi/3}$, choosing $w = e^{2\pi i/3}$ satisfies $w^4 = z_1^2$ and $z_1^3 w^{-2} = -e^{-4\pi i/3} = e^{-i\pi/3} = 1 - z_1$. This yields the complex Nahm solution $z_1 = e^{i\pi/3}$, $z_2 = (1 + e^{2\pi i/3})^{-1}$, $z_3 = e^{2\pi i/3}/(1 + e^{2\pi i/3})$ with Bloch--Wigner volume $D(\xi) = D(e^{i\pi/3}) + D(z_2) + D(1 - z_2) = v_3 = 1.0149416\ldots \neq 0$. Thus $N_2$ is the \emph{first rank-$3$ integer} counterexample to CGZ's strong implication $\text{(c)} \Rightarrow \text{(a)}$ (complementing Vlasenko--Zwegers's rank-$2$ rational and rank-$4$ integer examples~\cite[\S 4]{VlasenkoZwegers2011}). It also completes Cao--Wang~\cite[Theorems~1.1--1.2]{CaoWang2026}, who proved modularity of rank-$3$ half-integer lifts with $A_1 \in \{1, \frac{1}{2}\}$ for all shifts $\nu \in \Q$, missing $A_1 = 2$ because generic $\nu$ couples the non-modular alternating Rogers--Ramanujan sum $G_-(q) := S_{(2),0}^{(-)}(q)$ (with $c_1(G_-(-e^{-x})) = \frac{6\sqrt{5}-13}{60} \notin \Q$, see~\cite{Helminen2026DurfeeLift}), while modularity survives exclusively on the quarter-period locus $\nu \in \frac{1}{4} + \frac{1}{2}\Z$.
+\item Likewise, consider the rank-$4$ half-integer parity lifts of~\cite{Helminen2026DurfeeLift} (proved non-modular at $b = 0$ despite vanishing $c_k = 0$ for all $k \ge 2$), denoted $9/5\,\mathrm{NE}$ and $19/10\,\mathrm{NE}$ after their effective central charges $\ceff \in \{\frac{9}{5}, \frac{19}{10}\}$:
+\begin{align*}
+9/5\,\mathrm{NE} &:= \Dlift_{2,(-1,-1)}(\diag(2,2)) =
+\begin{pmatrix}
+\frac{5}{2} & \frac{1}{2} & -1 & 1 \\
+\frac{1}{2} & \frac{5}{2} & -1 & 1 \\
+-1 & -1 & 2 & -1 \\
+1 & 1 & -1 & 2
+\end{pmatrix}, \\
+19/10\,\mathrm{NE} &:= \Dlift_{2,(-1,1)}(\diag(1,2)) =
+\begin{pmatrix}
+\frac{3}{2} & -\frac{1}{2} & -1 & 1 \\
+-\frac{1}{2} & \frac{5}{2} & 1 & -1 \\
+-1 & 1 & 2 & -1 \\
+1 & -1 & -1 & 2
+\end{pmatrix}.
+\end{align*}
+At $\beta = \frac{a}{4} = \frac{1}{2}$, Theorem~\ref{thm:quarter-period} yields unconditionally
+\[
+S_{9/5\,\mathrm{NE},\, (-\frac{1}{4},-\frac{1}{4},\frac{1}{2},-\frac{1}{2})}(q) = \frac{\psi(q^{1/2})}{(q;q)_\infty}\, G(q)^2,
+\qquad
+S_{19/10\,\mathrm{NE},\, (-\frac{1}{4},\frac{1}{4},\frac{1}{2},-\frac{1}{2})}(q) = \frac{\psi(q^{1/2})}{(q;q)_\infty}\,(-q^{1/2};q)_\infty G(q),
+\]
+and analogously establishes modularity at $\beta = \frac{1}{2}$ for all ten half-integer parity lifts of modular rank-$2$ bases listed in~\cite[Table~3]{Helminen2026DurfeeLift}.
+\end{enumerate}
+\end{remark}
+
+\section{Matrix-Level Disproof of Zagier's Duality Conjecture}\label{sec:theorem2}
+
+We now prove Theorem~\ref{thm:matrix-duality-fail} in three unconditional steps: (A) exact all-$m$ Galois rationality in $\Q(\rho)$ and complete Pell elimination of $S \neq 1$; (B) shifted-theta annihilation of all $4 \mid \ell$ modes and exact Slater asymptotics for $S_{(1/2), b_B}^{(-)}$; and (C) a rigorous Meinardus--Cauchy contour proof of the Gieseking-volume oscillation at $\ell = \pm 1$.
+
+First verify the structural claims in Theorem~\ref{thm:matrix-duality-fail}(c). For any odd $m \ge 1$, $\frac{m+1}{2} \in \Z_{\ge 1}$, so $M_m \in \Sym_3(\Z)_{>0}$ with $\det(M_m) = \frac{1}{2}\cdot\frac{8m(15m-1)}{8m} = \frac{15m-1}{2} \in \Z_{>0}$. For all odd $m \ge 3$, $\diag(M_m) = (\frac{m+1}{2}, 8m, 8m) \ge (2, 24, 24)$, while for all odd $m \ge 1$, $\diag(M_m^{-1}) = (\frac{32m - 2}{15m - 1}, \frac{8m}{15m - 1}, \frac{8m}{15m - 1})$ satisfies $\frac{32m-2}{15m-1} > 2$ and $\frac{1}{2} < \frac{8m}{15m-1} < 1$. Hence $M_m$ is strictly non-Euler for every odd $m \ge 3$. Nahm's equation~\eqref{eq:nahm-eq} for $M_m$ yields $z_2 + z_3 = 1$, $w^{8m} = z_1^{2m}$ ($w := z_3/z_2$), and $1 - z_1 = z_1^{(m+1)/2} w^{-2m}$, so $(1 - z_1)^4 = z_1^2$, factoring over $\Q$ as
+\begin{equation}\label{eq:Mm-nahm-factor}
+(z_1^2 - 3z_1 + 1)(z_1^2 - z_1 + 1) = 0.
+\end{equation}
+The positive real solution has $z_1^{(+)} = \frac{3 - \sqrt{5}}{2}$, $\ceff(M_m) = \frac{3}{5} + 1 = \frac{8}{5}$, and $\xi(z^{(+)}) = [\frac{3-\sqrt{5}}{2}] \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$, whereas the second irreducible factor $z_1 = e^{\pm i\pi/3}$ carries the non-torsion Gieseking Bloch class $[e^{\pm i\pi/3}]$ (shared by $M_m^{-1}$ via $z_i^* = 1 - z_i$).
+
+\subsection{Step A: All-\texorpdfstring{$m$}{m} Galois rationality and Pell elimination}\label{subsec:thm2-stepA}
+
+Set $\rho := (z_1^{(+)})^{1/4} = \bigl(\frac{3 - \sqrt{5}}{2}\bigr)^{1/4} = \bigl(\frac{\sqrt{5}-1}{2}\bigr)^{1/2} \in (0,1)$. Since $\rho^4 + \rho^2 - 1 = 0$ is irreducible over $\Q$, the field $\Q(\rho)$ has degree~$4$ with $\Q$-basis $\{1, \rho, \rho^2, \rho^3\}$. On the positive saddle $z^{(+)} = (\rho^4, \frac{1}{1+\rho}, \frac{\rho}{1+\rho})$, we have $1 - z_1^{(+)} = \rho^2$, and the standard two-loop Feynman--Wick formula~\cite{GaroufalidisZagier2021} (recalled explicitly together with the closed-form inverse Hessian $G_m = H_m^{-1}$ and its Lean~4 derivation in Appendix~\ref{app:wick-pell-lean}) expresses $c_1(M_m, b)$ in the Durfee coordinates~\eqref{eq:durfee-coords} ($b_1 = b_B + \frac{\beta}{4}$, $b_2 = \frac{S-1}{2} + \beta$, $b_3 = \frac{S-1}{2} - \beta$) as an exact element of $\Q(m)[S, \beta, b_B](\rho)$:
+\begin{align}
+[\rho^0]\, c_1 &= -\frac{1}{960m}\Bigl((2709m - 375)S^2 - 336m S b_B + 180 S\beta - (2658m - 390)S \nonumber\\
+&\qquad\qquad\qquad - 192m b_B^2 + 336m b_B - 60\beta^2 - 180\beta + 13m - 15\Bigr), \label{eq:Mm-c1-r0} \\
+[\rho^1]\, c_1 &= \frac{S - 1}{40m}\Bigl((151m - 20)S - 16m b_B + 10\beta + 2m\Bigr), \label{eq:Mm-c1-r1} \\
+[\rho^2]\, c_1 &= -\frac{1}{160m}\Bigl((303m - 40)S^2 - 32m S b_B + 20 S\beta - (298m - 40)S \nonumber\\
+&\qquad\qquad\qquad - 64m b_B^2 + 64m b_B - 20\beta - 5m\Bigr), \label{eq:Mm-c1-r2} \\
+[\rho^3]\, c_1 &= \frac{S - 1}{80m}\Bigl((189m - 25)S - 24m b_B + 10\beta + 4m\Bigr). \label{eq:Mm-c1-r3}
+\end{align}
+
+\begin{proposition}[All-$m$ Galois--Pell Elimination]\label{prop:pell}
+For every positive integer $m \ge 1$ and every $b \in \Q^3$,
+\begin{equation}\label{eq:Mm-c1-rat}
+c_1(M_m, b) \in \Q \iff S = 1 \quad \text{and} \quad b_B \in \left\{0, \tfrac{1}{2}\right\} \quad (\beta \in \Q \text{ arbitrary}).
+\end{equation}
+On this locus, $c_1(M_m, b) = -\frac{1}{24} - \frac{1}{40} + \frac{\beta^2}{16m}$ for $b_B = 0$ and $c_1(M_m, b) = -\frac{1}{24} + \frac{1}{40} + \frac{\beta^2}{16m}$ for $b_B = \frac{1}{2}$.
+\end{proposition}
+
+\begin{proof}
+Since $\{1, \rho, \rho^2, \rho^3\}$ is a $\Q$-basis of $\Q(\rho)$, $c_1(M_m, b) \in \Q$ holds if and only if $[\rho^1]c_1 = [\rho^2]c_1 = [\rho^3]c_1 = 0$.
+
+\emph{Case 1: $S = 1$.} Then~\eqref{eq:Mm-c1-r1} and~\eqref{eq:Mm-c1-r3} vanish identically, while~\eqref{eq:Mm-c1-r2} collapses to $[\rho^2]c_1 = \frac{1}{5}b_B(2b_B - 1) = 0$, forcing $b_B \in \{0, \frac{1}{2}\}$. Substituting into~\eqref{eq:Mm-c1-r0} gives $c_1(M_m, b) = -\frac{1}{15} + \frac{1}{5}b_B^2 + \frac{\beta^2}{16m}$, matching the stated values.
+
+\emph{Case 2: $S \neq 1$.} Dividing~\eqref{eq:Mm-c1-r1} and~\eqref{eq:Mm-c1-r3} by $S - 1$ yields a linear system in $(b_B, \beta)$ with unique solution
+\[
+b_B = \frac{(38m - 5)S + 2m}{8m}, \qquad \beta = -\frac{(75m - 10)S - 2m}{10}.
+\]
+Substituting these into~\eqref{eq:Mm-c1-r2} produces
+\[
+[\rho^2]\,c_1 = \frac{(1443m^2 - 380m + 25)S^2 - 3m^2}{160m^2} = 0
+\iff
+S^2 = \frac{3m^2}{1443m^2 - 380m + 25}.
+\]
+Since $m \ge 1$, $S = 0$ gives numerator $-3m^2 \neq 0$, so necessarily $S \neq 0$. Thus $3(1443m^2 - 380m + 25) = (3m/S)^2$ is the square of a rational number and hence of a positive integer, forcing $1443m^2 - 380m + 25 = 3Y^2$ for some $Y \in \Z_{>0}$. Multiplying by $1443 = 3 \cdot 481$ ($481 = 13 \cdot 37$) and completing the square using $25 \cdot 1443 - 190^2 = -25$ gives the generalized Pell equation
+\begin{equation}\label{eq:pell-481}
+X^2 - 481 Z^2 = 25, \qquad X := 1443m - 190 > 0, \qquad Z := 3Y \ge 0.
+\end{equation}
+Notice that $X = 1443m - 190$ satisfies the simultaneous congruences
+\begin{equation}\label{eq:pell-target-mod}
+X \equiv 2 \pmod{3}, \qquad X \equiv +5 \pmod{13}, \qquad X \equiv -5 \equiv 32 \pmod{37}.
+\end{equation}
+
+We determine all positive-$X$ integer solutions of $X^2 - 481 Z^2 = 25$ via Nagell's fundamental-domain theorem~\cite[Theorem~108a]{Nagell1951}, whose short proof we include for completeness. The continued fraction expansion of $\sqrt{481}$ is
+\[
+\sqrt{481} = \bigl[21;\; \overline{1, 13, 1, 1, 1, 4, 4, 1, 1, 1, 13, 1, 42}\bigr]
+\]
+of odd period~$13$, yielding the fundamental norm-$-1$ unit $(u_0, v_0) = (964140, 43961)$ ($u_0^2 - 481 v_0^2 = -1$) and the minimal norm-$+1$ unit
+\[
+(u_1, v_1) = (u_0^2 + 481 v_0^2,\; 2 u_0 v_0) = (1859131879201,\; 84769117080).
+\]
+In any $(u_1 + v_1\sqrt{481})^\Z$-orbit of solutions to $X^2 - 481 Z^2 = 25$ with $X > 0$, choose $(X_0, Z_0)$ minimizing $|Z_0|$. Replacing $Z_0$ by $-Z_0$ if needed, assume $Z_0 \ge 0$ and consider $(X', Z') := (X_0 u_1 - 481 Z_0 v_1,\; Z_0 u_1 - X_0 v_1)$. Since $X_0 > \sqrt{481}\,Z_0$ and $u_1 > \sqrt{481}\,v_1$, we have $X' > 0$. If $Z_0 > 0$, then $Z_0^2(u_1 - 1)^2 < Z_0^2(u_1^2 - 1) + 25 v_1^2 = (X_0 v_1)^2$ implies $Z_0(u_1 - 1) < X_0 v_1$, i.e.\ $Z' < Z_0$; hence minimality $|Z'| \ge Z_0$ forces $Z' \le -Z_0$, i.e.\ $X_0 v_1 \ge Z_0(u_1 + 1)$. Squaring gives $(25 + 481 Z_0^2)v_1^2 \ge Z_0^2(u_1 + 1)^2$, which simplifies via $u_1^2 - 481 v_1^2 = 1$ to
+\[
+Z_0 \le v_1\sqrt{\frac{25}{2(u_1 + 1)}} = \frac{5 u_0 v_0}{\sqrt{u_0^2 + 1}} = 219804.99999988\ldots < 5v_0 = 219805.
+\]
+Direct checking of $25 + 481 Z_0^2 = \square$ across all integers $0 \le Z_0 \le 219804$---reduced in Appendix~\ref{app:wick-pell-lean} via the coprime factorization $(X_0 - 5)(X_0 + 5) = 481 Z_0^2$ to four finite branches totaling $572$ integer checks, and kernel-verified in Lean~4---finds exactly two solutions: $(X_0, Z_0) = (5, 0)$ and $(X_0, Z_0) = (18949, 864)$. Thus every positive-$X$ solution $(X_k, Z_k)$ lies in the $(u_1 + v_1\sqrt{481})^\Z$-orbit of $(5, 0)$ or $(18949, \pm 864)$.
+
+Finally, under the unit action $X_{k+1} = u_1 X_k + 481 v_1 Z_k$, direct reduction gives
+\[
+u_1 \equiv 1 \pmod{3}, \quad v_1 \equiv 0 \pmod{3}, \quad u_1 \equiv -1 \pmod{13}, \quad u_1 \equiv -1 \pmod{37}.
+\]
+\begin{itemize}
+\item \emph{Orbit~1, $(X_0, Z_0) = (5, 0)$:} Since $481 = 13 \cdot 37$, we have $X_k \equiv (-1)^k \cdot 5 \pmod{13}$ and simultaneously $X_k \equiv (-1)^k \cdot 5 \pmod{37}$, contradicting $X \equiv +5 \pmod{13}$ and $X \equiv -5 \pmod{37}$ in~\eqref{eq:pell-target-mod}.
+\item \emph{Orbit~2, $(X_0, Z_0) = (18949, \pm 864)$:} Since $u_1 \equiv 1$ and $v_1 \equiv 0 \pmod{3}$, we have $X_k \equiv X_0 = 18949 \equiv 1 \pmod{3}$ for all $k \in \Z$, contradicting $X \equiv 2 \pmod{3}$ in~\eqref{eq:pell-target-mod}. (The negated representative $-18949 \equiv 2 \pmod 3$ corresponds to the negative integer $m = -13$.)
+\end{itemize}
+Consequently, no positive integer $m \ge 1$ admits a rational $S \neq 1$ solution.
+\end{proof}
+
+\subsection{Step B: Shifted-theta subtraction and exact Slater asymptotics}\label{subsec:thm2-stepB}
+
+Suppose $f(\tau) = q^c S_{M_m, b}(q)$ is modular on a finite-index subgroup of $\SL_2(\Z)$ with a finite-order multiplier. By Lemma~\ref{lem:finite-index-mod}(i) and Proposition~\ref{prop:pell}, we have $k = 0$, $S = 1$, $b_B \in \{0, \frac{1}{2}\}$, and $c = c_1(M_m, b) = -\frac{1}{24} + c_B + \frac{\beta^2}{16m}$, where $c_B := -\frac{1}{40}$ for $b_B = 0$ and $c_B := +\frac{1}{40}$ for $b_B = \frac{1}{2}$. For both values of $b_B$, $f_{(1/2), b_B, c_B}(\tau) := q^{c_B} S_{(1/2), b_B}(q)$ is a classical rank-$1$ modular function on a congruence subgroup~\cite[Table~1]{Zagier2007}, given in terms of $p := q^{1/4}$ by Slater's Rogers--Ramanujan type identities~\cite[eqs.~(16) and~(20)]{Slater1952}:
+\begin{equation}\label{eq:slater-pos}
+S_{(1/2), 0}(p^4) = \frac{(-p, -p^9, p^{10}, -p^{11}, -p^{19}; p^{20})_\infty}{(p^4, p^{16}; p^{20})_\infty},
+\quad
+S_{(1/2), \frac{1}{2}}(p^4) = \frac{(-p^3, -p^7, p^{10}, -p^{13}, -p^{17}; p^{20})_\infty}{(p^8, p^{12}; p^{20})_\infty}.
+\end{equation}
+Because $\beta \in \Q$, the shifted unary theta series $\Theta_{m/2}(\frac{\beta}{2m}; q)$ has weight~$\frac{1}{2}$ on a congruence subgroup with finite-order multiplier, so
+\begin{equation}\label{eq:f0mod-Mm}
+f_0^{\mathrm{mod}}(\tau) := \frac{1}{4}\frac{\Theta_{m/2}(\frac{\beta}{2m}; q)}{\eta(\tau)}\, f_{(1/2), b_B, c_B}(\tau)
+\end{equation}
+is a weakly holomorphic weight-$0$ modular function on a congruence subgroup, strictly real-valued on $\tau = \frac{ix}{2\pi}$ ($x > 0$). By Proposition~\ref{prop:durfee-collapse}(c) (with $a = 8m$, $p = 4$, $w = 1$), multiplying $g(\frac{ix}{2\pi}) := f(\frac{ix}{2\pi}) - f_0^{\mathrm{mod}}(\frac{ix}{2\pi})$ by the strictly positive factor $\eta(\frac{ix}{2\pi}) e^{c_B x} > 0$ yields the exact identity
+\begin{equation}\label{eq:D-Mm}
+D_m(x) := \eta\!\left(\frac{ix}{2\pi}\right) e^{c_B x}\, g\!\left(\frac{ix}{2\pi}\right)
+= \sqrt{\frac{2\pi}{8mx}} \sum_{\substack{\ell \in \Z \\ 4 \nmid \ell}}
+e^{\frac{2\pi i \ell \beta}{8m}}\, e^{-\frac{\pi^2 \ell^2}{4mx}}\, S_{(1/2), b_B}^{(i^\ell)}(e^{-x}),
+\end{equation}
+in which \emph{every} $4 \mid \ell$ mode has been annihilated identically for all odd $m \ge 1$ and all $\beta \in \Q$.
+
+For $\ell \equiv 2 \pmod 4$, we have $i^\ell = -1$, so the twisted sum is $S_{(1/2), b_B}^{(-)}(e^{-x})$. Substituting $p \mapsto -p$ in~\eqref{eq:slater-pos} leaves $q = p^4$ fixed and multiplies $p^{n^2+4b_B n}$ by $(-1)^n$ for both $b_B = 0$ (exponent $n^2$) and $b_B = \frac{1}{2}$ (exponent $n^2 + 2n$, likewise of parity~$n$), yielding the exact modular Euler products
+\begin{equation}\label{eq:slater-neg}
+S_{(1/2), 0}^{(-)}(p^4) = \frac{(p, p^9, p^{10}, p^{11}, p^{19}; p^{20})_\infty}{(p^4, p^{16}; p^{20})_\infty},
+\qquad
+S_{(1/2), \frac{1}{2}}^{(-)}(p^4) = \frac{(p^3, p^7, p^{10}, p^{13}, p^{17}; p^{20})_\infty}{(p^8, p^{12}; p^{20})_\infty}.
+\end{equation}
+By the Jacobi $\vartheta_1$ modular transformation, every symmetric $q$-Pochhammer pair ($0 < a < M$) satisfies
+\[
+(e^{-au}, e^{-(M-a)u}; e^{-Mu})_\infty = 2\sin\!\left(\frac{\pi a}{M}\right)\exp\!\left(-\frac{\pi^2}{3Mu} + \frac{M}{2}B_2\!\left(\frac{a}{M}\right)u\right)\!\left(1 + O\!\left(e^{-\frac{4\pi^2}{Mu}}\right)\right)
+\]
+as $u \to 0^+$, where $B_2(t) = t^2 - t + \frac{1}{6}$. Setting $u = x/4$ and $M = 20$ in~\eqref{eq:slater-neg} (with net $\frac{5}{2} - 1 = \frac{3}{2}$ pairs, since $(p^{10}; p^{20})_\infty = \sqrt{(p^{10}, p^{10}; p^{20})_\infty}$) yields the exact rapid decay
+\begin{equation}\label{eq:S-half-neg-asymp}
+S_{(1/2), b_B}^{(-)}(e^{-x}) = \sqrt{1 \mp \frac{1}{\sqrt{5}}}\,\exp\!\left(-\frac{\pi^2}{10x} \mp \frac{x}{40}\right)\!\left(1 + O\!\left(e^{-\frac{4\pi^2}{5x}}\right)\right) \qquad (x \to 0^+),
+\end{equation}
+with upper sign for $b_B = 0$ and lower sign for $b_B = \frac{1}{2}$.
+
+\subsection{Step C: Rigorous Meinardus-contour proof of the Gieseking-volume saddle}\label{subsec:thm2-stepC}
+
+It remains to evaluate $S_{(1/2), b_B}^{(i)}(e^{-x})$ rigorously as $x \to 0^+$ without assuming the absence of competing saddles.
+
+\begin{proposition}[Rigorous Gieseking-Volume Asymptotic]\label{prop:gieseking-saddle}
+For $b_B \in \R$ and $z_* := e^{-i\pi/3}$, as $x \to 0^+$,
+\begin{equation}\label{eq:S-half-i-asymp}
+S_{(1/2), b_B}^{(i)}(e^{-x}) = z_*^{b_B}\sqrt{\frac{2}{1 + z_*}}\, e^{+i v_3 / x}\bigl(1 + O(x)\bigr),
+\end{equation}
+where $v_3 = D(e^{i\pi/3}) = 1.0149416064\ldots$ is the volume of the regular ideal hyperbolic tetrahedron and the Gieseking manifold (half the figure-eight knot complement volume $2v_3$).
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:meinardus} with $A = \frac{1}{2}$, $\alpha = \frac{\pi}{2}$, and $B = b_B$, so $F(t) = (t + \frac{i\pi}{2})^2 + \Li_2(e^{-t})$. Since the poles of $(e^{-t}; e^{-x})_\infty^{-1}$ lie strictly at $t \in -\Z_{\ge 0} x + 2\pi i \Z$, Cauchy's theorem allows us to deform the vertical line $\operatorname{Re} t = c_0 > 0$ leftward to the $x$-independent contour $\cC$ consisting of the imaginary axis $\operatorname{Re} t = 0$ outside the discs $|t - 2\pi i k| < \delta$ ($k \in \Z$, $\delta := 0.1$) together with the right-hand semicircles $\Gamma_k := \{t = 2\pi i k + \delta e^{i\phi} : -\frac{\pi}{2} \le \phi \le \frac{\pi}{2}\}$. On the horizontal bridges $t = \sigma \pm i(2M+1)\pi$ ($\sigma \in [0, c_0]$, $M \in \Z_{\ge 1}$), $e^{-t} = -e^{-\sigma} < 0$ implies $|1 - e^{-(\sigma+mx)\mp i(2M+1)\pi}| = 1 + e^{-(\sigma+mx)} \ge 1$ for every $m \ge 0$, so $|(e^{-t}; e^{-x})_\infty^{-1}| \le 1$ uniformly while the Gaussian factor decays as $e^{-(2M+1)^2\pi^2/x} \to 0$ as $M \to \infty$.
+
+We bound $\operatorname{Re} F(t)$ globally on $\cC$:
+\begin{enumerate}[(1)]
+\item \emph{Imaginary-axis segment $t = -i\theta$ ($\theta \in [\delta, \pi]$):} By the Fourier identity $\operatorname{Re}\Li_2(e^{i\theta}) = \frac{\pi^2}{6} - \frac{\theta(2\pi - \theta)}{4}$ for $\theta \in [0, 2\pi]$, we obtain the exact quadratic formula
+\begin{equation}\label{eq:ReF-exact-quad}
+\operatorname{Re} F(-i\theta) = -\!\left(\frac{\pi}{2} - \theta\right)^2 + \frac{\pi^2}{6} - \frac{\theta(2\pi - \theta)}{4}
+= -\frac{3}{4}\!\left(\theta - \frac{\pi}{3}\right)^2 \le 0,
+\end{equation}
+with a \emph{unique} maximum $\operatorname{Re} F(t_*) = 0$ at $t_* = -\frac{i\pi}{3}$ ($e^{-t_*} = e^{i\pi/3} = 1 - e^{-i\pi/3}$, $z_* = e^{-i\pi/3}$).
+\item \emph{Rest of the imaginary axis ($t = iy$, $y \notin [-\pi, -\delta]$):} For all $y \in \R$ we have $|\operatorname{Re}\Li_2(e^{-iy})| \le \frac{\pi^2}{6}$. If $y \ge \delta$, then $-(y + \frac{\pi}{2})^2 + \frac{\pi^2}{6} \le -\frac{\pi^2}{4} + \frac{\pi^2}{6} = -\frac{\pi^2}{12} < -0.82$. If $y \le -\pi$, then likewise $-(y + \frac{\pi}{2})^2 + \frac{\pi^2}{6} \le -\frac{\pi^2}{12}$ (and decays quadratically as $|y| \to \infty$).
+\item \emph{Right semicircles $\Gamma_k$ ($k \in \Z$):} On $\Gamma_k$, $\operatorname{Re}(t) \in [0, \delta]$ and $|\operatorname{Im}(t + \frac{i\pi}{2})| \ge \frac{\pi}{2} - \delta$, while $|\Li_2(e^{-t})| \le \frac{\pi^2}{6}$. Hence
+\[
+\operatorname{Re} F(t) \le \delta^2 - \!\left(\frac{\pi}{2} - \delta\right)^2 + \frac{\pi^2}{6} < 0.01 - 2.16 + 1.65 = -0.50 < 0.
+\]
+\end{enumerate}
+Thus $t_* = -\frac{i\pi}{3}$ is the \emph{unique global maximum} of $\operatorname{Re} F(t)$ along $\cC$. Next, by continuity from $\operatorname{Re} t > 0$,~\eqref{eq:meinardus-em} holds on $\cC \subset \{\operatorname{Re} t \ge 0\} \setminus 2\pi i\Z$. Writing $a_m(x) := \frac{1}{m}\bigl(\frac{1}{e^{mx}-1} - \frac{1}{mx} + \frac{1}{2}\bigr) = \sum_{k=1}^{\infty} \frac{2x}{(mx)^2 + 4\pi^2 k^2}$ (from $\frac{1}{2}\coth\frac{u}{2} = \frac{1}{u} + \sum_{k=1}^{\infty}\frac{2u}{u^2 + 4\pi^2 k^2}$), $a_m(x) > 0$ decreases monotonically to $0$ as $m \to \infty$ with $a_1(x) < \frac{x}{12}$. Since $\operatorname{Re} t \ge 0$, the partial sums $S_M(t) := \sum_{m=1}^{M} e^{-mt} = \frac{e^{-t}(1 - e^{-Mt})}{1 - e^{-t}}$ satisfy $|S_M(t)| \le \frac{2}{|1 - e^{-t}|}$, so Abel summation gives $|R(t, x)| \le \sum_{m=1}^{\infty} (a_m(x) - a_{m+1}(x))|S_m(t)| \le \frac{2a_1(x)}{|1 - e^{-t}|} \le \frac{x}{6|1 - e^{-t}|}$ for all $\operatorname{Re} t \ge 0$ ($t \notin 2\pi i\Z$) and all $x > 0$. On $\cC$, either $t = iy$ with $\operatorname{dist}(y, 2\pi\Z) \ge \delta = 0.1$ (so $|1 - e^{-iy}| \ge 2\sin(\delta/2) > 0.099$) or $t = 2\pi i k + w$ with $|w| = \delta$ (so $|1 - e^{-t}| \ge |w| - |e^{-w} - 1 + w| \ge 2\delta + 1 - e^\delta > 0.0948$), whence $|R(t, x)| < 1.8\,x$ uniformly for all $t \in \cC$ and all $x > 0$. Splitting $e^{\frac{B^2 x}{2A} + R(t,x)} = 1 + \bigl(e^{\frac{B^2 x}{2A} + R(t,x)} - 1\bigr)$ avoids differentiating $R(t,x)$ along $\operatorname{Re} t = 0$: the leading term~$1$ multiplies a holomorphic $x$-independent amplitude near $t_*$ (giving exact $1 + O(x)$ by standard Laplace expansion), while the remainder has modulus $O(x)\,e^{\operatorname{Re} F(t)/x}$ and integrates to $O(x)$ after the $x^{-1/2}$ normalization. Standard Laplace integration along $\cC$ around the non-degenerate saddle $t_* = -\frac{i\pi}{3}$ (where $F''(t_*) = 2 + \frac{e^{i\pi/3}}{e^{-i\pi/3}} = 2 + e^{2\pi i/3} = \frac{3}{2} + i\frac{\sqrt{3}}{2}$ has $\operatorname{Re} F''(t_*) = \frac{3}{2} > 0$) using~\eqref{eq:saddle-pref} and~\eqref{eq:imF-bloch} (with $\alpha + \frac{1}{2}\arg z_* = \frac{\pi}{2} - \frac{\pi}{6} = \frac{\pi}{3} = \arg(1 - z_*)$, so $F(t_*) = i D(e^{i\pi/3}) = i v_3$) yields~\eqref{eq:S-half-i-asymp}.
+\end{proof}
+
+\begin{proof}[Completion of the Proof of Theorem~\ref{thm:matrix-duality-fail}]
+By~\eqref{eq:S-half-i-asymp}, the conjugate pair $\ell = \pm 1$ in~\eqref{eq:D-Mm} contributes
+\[
+D_m^{(1)}(x) := 2\sqrt{\frac{2\pi}{8mx}}\, e^{-\frac{\pi^2}{4mx}}
+\operatorname{Re}\!\left(e^{\frac{2\pi i \beta}{8m}}\, z_*^{b_B}\sqrt{\frac{2}{1 + z_*}}\, e^{+i v_3/x}\bigl(1 + O(x)\bigr)\right),
+\]
+whose amplitude is strictly nonzero because $|z_*^{b_B}\sqrt{2/(1+z_*)}| = \sqrt{2/\sqrt{3}} > 0$. Every remaining term in~\eqref{eq:D-Mm} has $4 \nmid \ell$ and $|\ell| \ge 2$:
+\begin{itemize}
+\item For $\ell \equiv 2 \pmod 4$ ($|\ell| \ge 2$),~\eqref{eq:S-half-neg-asymp} gives $e^{-\frac{\pi^2 \ell^2}{4mx}}|S_{(1/2),b_B}^{(-)}(e^{-x})| = O\bigl(e^{-(\frac{1}{m} + \frac{1}{10})\frac{\pi^2}{x}}\bigr)$.
+\item For odd $\ell$ with $|\ell| \ge 3$,~\eqref{eq:S-half-i-asymp} gives $|S_{(1/2), b_B}^{(\pm i)}(e^{-x})| = O(1)$, so the contribution is $O\bigl(e^{-\frac{9\pi^2}{4mx}}\bigr)$.
+\end{itemize}
+Both tails are exponentially smaller than $e^{-\frac{\pi^2}{4mx}}$ by at least $e^{-\frac{3\pi^2}{4mx}}$ for \emph{every} odd $m \ge 1$ and \emph{every} $\beta \in \Q$. Consequently,
+\[
+D_m(x) = 2\sqrt{\frac{2\pi}{8mx}}\,\sqrt{\frac{2}{\sqrt{3}}}\, e^{-\frac{\pi^2}{4mx}}
+\left(\cos\!\left(\frac{v_3}{x} + \phi_{m,b_B,\beta}\right) + O(x)\right)
+\qquad (x \to 0^+),
+\]
+where $\phi_{m,b_B,\beta} := \frac{\pi\beta}{4m} + \arg\!\bigl(z_*^{b_B}\sqrt{2/(1+z_*)}\bigr)$. Because $v_3 > 0$, $D_m(x)$—and hence $g(\frac{ix}{2\pi})$—changes sign infinitely often as $x \to 0^+$ (with period $2\pi/v_3 \approx 6.191$ in $1/x$), contradicting Lemma~\ref{lem:finite-index-mod}(ii). This completes the proof of Theorem~\ref{thm:matrix-duality-fail}.
+\end{proof}
+
+\section{Infinite Integer Weak-Nahm Counterexample Family \texorpdfstring{$N_p$}{Np}}\label{sec:theorem3}
+
+We now prove Theorem~\ref{thm:Np-family} for $N_p = \Dlift_{p^2, p}((2))$ ($p \ge 3$). Observe that $\gamma = p^2(2p^2 - 1) - \frac{p^2}{2} = p^2(2p^2 - \frac{3}{2})$, so $\det(N_p) = 2 \cdot \gamma/p^2 = 4p^2 - 3 \in \Z_{>0}$. For all $p \ge 3$, $\diag(N_p) = (3, p^2, p^2)$ and $\diag(N_p^{-1}) = (\frac{2p^2-1}{4p^2-3}, \frac{2p^2}{4p^2-3}, \frac{2p^2}{4p^2-3})$ (from the principal cofactors $p^4 - (1-p^2)^2 = 2p^2 - 1$ and $3p^2 - p^2 = 2p^2$) avoid $\{1, \frac{1}{2}\}$ since $\frac{1}{2} < \frac{2p^2-1}{4p^2-3} < \frac{2p^2}{4p^2-3} \le \frac{18}{33} < 1$, so $N_p$ is strictly non-Euler. By Proposition~\ref{prop:durfee-collapse}(a), $N_p$ satisfies weak Bloch-torsion with $z_1^{(+)} = \frac{\sqrt{5}-1}{2}$, $\ceff(N_p) = \frac{2}{5} + 1 = \frac{7}{5}$, and $\xi(z^{(+)}) = [\frac{\sqrt{5}-1}{2}] \in \Bgrp(\overline{\Q})_{\mathrm{tors}}$.
+
+\subsection{Step A: Capelli irreducibility and the four-line all-\texorpdfstring{$(a,v)$}{(a,v)} Galois proof}\label{subsec:thm3-stepA}
+
+We prove the Galois rationality obstruction in full generality for $\Dlift_{a,v}((2))$.
+
+\begin{proposition}[Universal Galois Rationality for $\Dlift_{a,v}((2))$]\label{prop:Np-galois}
+Let $a \in \Q_{>1/2}$ and $v \in \Q \setminus \{0\}$ satisfy $\gamma = a(2a - 1) - \frac{v^2}{2} > 0$ and $\denom(v/a) = p \ge 3$. Then for every $b \in \Q^3$ in Durfee coordinates~\eqref{eq:durfee-coords},
+\begin{equation}\label{eq:Np-c1-rat}
+c_1(\Dlift_{a,v}((2)), b) \in \Q \iff S = 1 \quad \text{and} \quad b_B \in \{0, 1\} \quad (\beta \in \Q \text{ arbitrary}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $K := \Q(\sqrt{5}) = \Q(z_1)$, where $z_1 := \frac{\sqrt{5}-1}{2}$ satisfies $z_1^2 + z_1 - 1 = 0$, and write $\frac{v}{a} = \frac{r}{p}$ with $\gcd(r, p) = 1$, $p \ge 3$, so $\rho := z_1^{v/a}$ is a root of $X^p - z_1^r = 0$.
+
+\emph{1. Capelli irreducibility.} Because $z_1$ is a fundamental unit of $\cO_K$ ($N_{K/\Q}(z_1) = -1$) and $\gcd(r, p) = 1$, $z_1^r$ is not a $q$-th power in $K$ for any prime $q \mid p$. Moreover, the rational prime~$2$ is inert in $K$, so for every $\alpha \in K^\times$ the $2$-adic valuation $v_2(-4\alpha^4) = 2 + 4v_2(\alpha) \equiv 2 \pmod{4}$ cannot equal $v_2(z_1^r) = 0$; thus $z_1^r \notin -4 K^4$. By Capelli's theorem~\cite[Ch.~VI, \S 9, Theorem~9.1]{Lang2002}, $X^p - z_1^r$ is irreducible over $K$, hence $[K(\rho) : K] = p \ge 3$. In particular, $\{1, \rho, \rho^2\}$ is $K$-linearly independent.
+
+\emph{2. Exact degree-$2$ polynomial in $\rho$.} On the positive saddle $z^{(+)} = (z_1, \frac{1}{1+\rho}, \frac{\rho}{1+\rho})$, set $S = 1 + \Delta S$. Evaluating the $3 \times 3$ Hessian $H_{\Dlift} = \Dlift_{a,v}((2)) + \diag(z_1^{-1}, \rho^{-1}, \rho)$ and the two-loop Wick formula modulo $z_1^2 + z_1 - 1$ (displayed via the closed-form inverse Hessian $G_{\Dlift} = H_{\Dlift}^{-1}$ and kernel-verified in Lean~4 in Appendix~\ref{app:wick-pell-lean}) shows that $(\rho + 1)^2\bigl(c_1(\Dlift_{a,v}((2)), b) - c\bigr) = A_0 + A_1 \rho + A_2 \rho^2$ with $A_0, A_1, A_2 \in K$ (all denominators invert in $K$ independently of $\rho$). If $c_1(\Dlift_{a,v}((2)), b) = c \in \Q$, then $K$-linear independence of $\{1, \rho, \rho^2\}$ forces $A_0 = A_1 = A_2 = 0$.
+
+\emph{3. Eliminating $c$ via $E_{\mathrm{sym}}$ and $E_{\mathrm{asym}}$.} Forming $E_{\mathrm{sym}} := A_1 - A_0 - A_2$ and $E_{\mathrm{asym}} := A_2 - A_0$ eliminates $c$ identically and yields the compact identities
+\begin{align}
+E_{\mathrm{sym}} &= \Delta S(\Delta S + 1)\,\frac{5a^2 - 5a - 2v^2 + v^2 z_1}{10a^2} = 0, \label{eq:Esym} \\
+E_{\mathrm{asym}} &= \Delta S\,\frac{-(4b_B v - 10\beta) + v(2b_B - 1)z_1}{10a} = 0. \label{eq:Easym}
+\end{align}
+Since $v \neq 0$ and $\{1, z_1\}$ is $\Q$-linearly independent, the $[z_1]$ coefficient of~\eqref{eq:Esym} forces $\Delta S \in \{0, -1\}$ (i.e.\ $S \in \{1, 0\}$).
+
+\emph{4. Ruling out $S = 0$ and solving $S = 1$.} If $\Delta S = -1$ ($S = 0$), then~\eqref{eq:Easym} forces $b_B = \frac{1}{2}$ and $\beta = \frac{v}{5}$; substituting these into $A_0$ yields
+\[
+[z_1]\,A_0\Big|_{\Delta S = -1,\, b_B = \frac{1}{2},\, \beta = \frac{v}{5}} = \frac{1 - (v/a)^2}{40}.
+\]
+Because $\frac{v}{a} = \frac{r}{p}$ with $\gcd(r, p) = 1$ and $p \ge 3$, we have $v/a \neq \pm 1$, so $[z_1]A_0 \neq 0$, ruling out $S = 0$. Hence $\Delta S = 0$ ($S = 1$), where $A_0 = c_{1,0} - c = 0$ reduces to
+\[
+c_{1,0} = \frac{24a b_B^2 - 7a + 60\beta^2}{120a} - \frac{b_B(b_B - 1)}{10}\, z_1 \in \Q \iff b_B \in \{0, 1\}. \qedhere
+\]
+\end{proof}
+
+\subsection{Step B: Meinardus strict concavity, the Envelope Theorem, and all-\texorpdfstring{$p$}{p} oscillations}\label{subsec:thm3-stepB}
+
+On $S = 1$, $b_B \in \{0, 1\}$, we have $c_1(N_p, b) = -\frac{1}{24} + c_B + \frac{\beta^2}{2p^2}$ with $c_B = -\frac{1}{60}$ ($b_B = 0$, $G$) and $c_B = +\frac{11}{60}$ ($b_B = 1$, $H$). Subtracting the weight-$0$ modular function
+\[
+f_0^{\mathrm{mod}}(\tau) := \frac{1}{p}\frac{\Theta_1(\frac{\beta}{p}; q)}{\eta(\tau)}\, q^{c_B} S_{(2), b_B}(q)
+\]
+and applying Proposition~\ref{prop:durfee-collapse}(c) (with $a = p^2$, $w = 1$) annihilates all $p \mid \ell$ modes identically:
+\begin{equation}\label{eq:D-Np}
+\widetilde{D}_p(x) := \eta\!\left(\frac{ix}{2\pi}\right) e^{c_B x}\bigl(f(\tfrac{ix}{2\pi}) - f_0^{\mathrm{mod}}(\tfrac{ix}{2\pi})\bigr)
+= \sqrt{\frac{2\pi}{p^2 x}} \sum_{\substack{\ell \in \Z \\ p \nmid \ell}}
+e^{\frac{2\pi i \ell \beta}{p^2}}\, e^{-\frac{2\pi^2 \ell^2}{p^2 x}}\, S_{(2), b_B}^{(\zeta_p^\ell)}(e^{-x}).
+\end{equation}
+
+\begin{proposition}[Strict Concavity, Envelope Theorem, and Unconditional $\ell = \pm 1$ Dominance]\label{prop:Np-saddle}
+For every integer $p \ge 3$, let $\theta_p := \frac{2\pi}{p} \in (0, \frac{2\pi}{3}]$ and $z_*(\theta) := \bigl(\frac{1}{2} + \sqrt{\frac{1}{4} + e^{i\theta}}\bigr)^{-1}$ (principal square root). Then:
+\begin{enumerate}[(a)]
+\item For all $\theta \in (0, \frac{2\pi}{3}]$, $|z_*(\theta)| < 0.785 < 1$, $\operatorname{Re} z_*(\theta) > 0$, $\operatorname{Re}(1 - z_*(\theta)) > 0$, and $-\frac{\theta}{2} < \arg z_*(\theta) < 0$. Setting $t_*(\theta) := -\log(1 - z_*(\theta))$ (principal branch) gives $c_0 := \operatorname{Re} t_*(\theta) = -2\log|z_*(\theta)| > 0.48$.
+\item Along the vertical line $t = c_0 + iy$ ($y \in \R$), the real part $g(y) := \operatorname{Re} F(c_0 + iy)$ of $F(t) = \frac{(t + i\theta_p)^2}{4} + \Li_2(e^{-t})$ is strictly uniformly concave:
+\begin{equation}\label{eq:strict-concavity}
+g''(y) = -\frac{1}{2}\frac{1 - r^2}{|1 - r e^{-iy}|^2} \le -\frac{1}{2}\frac{1 - r}{1 + r} < 0 \qquad (\forall\, y \in \R,\; r := e^{-c_0} = |z_*(\theta_p)|^2 < 1).
+\end{equation}
+Consequently, $t_*(\theta_p)$ is the unique global maximum of $\operatorname{Re} F$ on $\operatorname{Re} t = c_0$, and for $b_B \in \{0, 1\}$,
+\begin{equation}\label{eq:S2-zetap-asymp}
+S_{(2), b_B}^{(\zeta_p)}(e^{-x}) = \frac{z_*(\theta_p)^{b_B}}{\sqrt{2 - z_*(\theta_p)}}\, e^{V_p / x}\bigl(1 + O(x)\bigr)
+\qquad (x \to 0^+,\; V_p := F(t_*(\theta_p))).
+\end{equation}
+\item For every integer $p \ge 3$, the oscillation frequency satisfies
+\begin{equation}\label{eq:imVp-pos}
+\operatorname{Im} V_p = -D(z_*(\theta_p)) = \int_0^{2\pi/p} \log\frac{1}{|z_*(u)|}\, du > 0,
+\end{equation}
+and the real exponent $E_1(p) := -\frac{2}{p^2} + \frac{\operatorname{Re} V_p}{\pi^2}$ strictly dominates the triangle-inequality upper bound $E_2^{\mathrm{triv}}(p) := -\frac{8}{p^2} + \frac{1}{15}$ for all $|\ell| \ge 2$:
+\begin{equation}\label{eq:Np-dominance}
+E_1(p) - E_2^{\mathrm{triv}}(p) > \frac{5}{p^2} > 0 \qquad (\forall\, p \ge 3).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), set $W(\theta) := \frac{1}{4} + e^{i\theta}$ and $w(\theta) := \sqrt{W(\theta)}$ for $\theta \in [0, \frac{2\pi}{3}]$. For $\theta \in (0, \frac{2\pi}{3}]$, $\operatorname{Im} W(\theta) = \sin\theta > 0$ and $\operatorname{Im}(e^{-i\theta} W(\theta)) = -\frac{1}{4}\sin\theta < 0$ with $\operatorname{Re}(e^{-i\theta} W(\theta)) = 1 + \frac{1}{4}\cos\theta > 0$, so $0 < \arg W(\theta) < \theta$, whence $0 < \arg w(\theta) < \frac{\theta}{2} \le \frac{\pi}{3}$. Moreover, $|w(\theta)|^2 = |W(\theta)| = \sqrt{\frac{17}{16} + \frac{1}{2}\cos\theta} \ge \frac{\sqrt{13}}{4}$ is strictly decreasing on $[0, \frac{2\pi}{3}]$, and $\frac{d}{d\theta}\arg W(\theta) = \operatorname{Re}\frac{e^{i\theta}}{W(\theta)} = \frac{1 + \frac{1}{4}\cos\theta}{|W(\theta)|^2} > 0$, so $\arg w(\theta) = \frac{1}{2}\arg W(\theta) \in [0, \frac{\pi}{3}]$ is strictly increasing; hence $\operatorname{Re} w(\theta) = |w(\theta)|\cos(\arg w(\theta)) \ge \frac{13^{1/4}}{4} > 0.474$ is also strictly decreasing on $[0, \frac{2\pi}{3}]$. Thus $\operatorname{Re}(\frac{1}{2} + w(\theta)) > 0.974$, $|\frac{1}{2} + w(\theta)|^2 = \frac{1}{4} + \operatorname{Re} w(\theta) + |w(\theta)|^2$ achieves its minimum on $[0, \frac{2\pi}{3}]$ at $\theta = \frac{2\pi}{3}$ where $|z_*(\frac{2\pi}{3})| \approx 0.762 < 0.785$, and $0 < \arg(\frac{1}{2} + w(\theta)) < \arg w(\theta) < \frac{\theta}{2}$, giving $-\frac{\theta}{2} < \arg z_*(\theta) < 0$ and $\operatorname{Re} z_*(\theta) > 0$. Since $\operatorname{Re} z_*(\theta) \le |z_*(\theta)| < 0.785$, we have $\operatorname{Re}(1 - z_*(\theta)) = 1 - \operatorname{Re} z_*(\theta) > 0.215 > 0$; furthermore $|1 - z_*(\theta)| = |e^{i\theta} z_*(\theta)^2| = |z_*(\theta)|^2 < 0.785^2 < 0.62$, giving $c_0 = -\log|1 - z_*(\theta)| = -2\log|z_*(\theta)| > -2\log(0.785) > 0.48$.
+
+For~(b), apply Lemma~\ref{lem:meinardus} with $A = 2$, $\alpha = \theta_p$, $B = b_B$, and vertical line $\operatorname{Re} t = c_0 > 0.48$. Because $t_* = -\log(1 - z_*)$ satisfies $e^{-t_*} = 1 - z_* = e^{i\theta_p} z_*^2$ and $\arg(1 - z_*) = \theta_p + 2\arg z_* \in (0, \theta_p) \subset (-\pi, \pi)$, $t_*$ solves $F'(t_*) = 0$ exactly. Differentiating $g(y) = \operatorname{Re} F(c_0 + iy)$ twice cancels $\frac{1}{2}$ identically:
+\begin{align*}
+g''(y) &= -\operatorname{Re} F''(c_0 + iy)
+= -\operatorname{Re}\!\left(\frac{1}{2} + \frac{r e^{-iy}}{1 - r e^{-iy}}\right)
+= -\frac{1}{2}\operatorname{Re}\!\left(\frac{1 + r e^{-iy}}{1 - r e^{-iy}}\right) \\
+&= -\frac{1}{2}\frac{1 - r^2}{|1 - r e^{-iy}|^2}
+\le -\frac{1}{2}\frac{1 - r}{1 + r} < 0,
+\end{align*}
+proving~\eqref{eq:strict-concavity}. Together with the uniform remainder bound $|R(c_0 + iy, x)| \le \frac{x}{12}\frac{r}{1-r} = O(x)$ from~\eqref{eq:R-bound}, standard Laplace integration along $\operatorname{Re} t = c_0$ yields~\eqref{eq:S2-zetap-asymp} rigorously via~\eqref{eq:saddle-pref}.
+
+For~(c), consider $V(\theta) := F(t_*(\theta), \theta)$ for $\theta \in [0, \frac{2\pi}{3}]$. Because $\partial_t F(t_*(\theta), \theta) = 0$, the Envelope Theorem gives
+\[
+V'(\theta) = \partial_\theta F(t_*(\theta), \theta) = \frac{i(t_*(\theta) + i\theta)}{2} = -i\log z_*(\theta)
+= \arg z_*(\theta) + i\log\frac{1}{|z_*(\theta)|}.
+\]
+At $\theta = 0$, $z_*(0) = \frac{\sqrt{5}-1}{2}$ yields $V(0) = \frac{\pi^2}{15}$. Integrating $V'(\theta)$ from $0$ to $\theta_p = \frac{2\pi}{p}$ gives~\eqref{eq:imVp-pos} (using $|z_*(u)| < 0.785 < 1$ and~\eqref{eq:imF-bloch}) and, using $\arg z_*(u) > -\frac{u}{2}$ from~(a),
+\[
+\frac{\operatorname{Re} V_p}{\pi^2} - \frac{1}{15}
+= \frac{1}{\pi^2}\int_0^{2\pi/p} \arg z_*(u)\, du
+> -\frac{1}{\pi^2}\int_0^{2\pi/p} \frac{u}{2}\, du
+= -\frac{1}{p^2}.
+\]
+Therefore $E_1(p) - E_2^{\mathrm{triv}}(p) = \frac{6}{p^2} + \bigl(\frac{\operatorname{Re} V_p}{\pi^2} - \frac{1}{15}\bigr) > \frac{5}{p^2} > 0$ for every integer $p \ge 3$.
+\end{proof}
+
+\begin{proof}[Completion of the Proof of Theorem~\ref{thm:Np-family}]
+Assume $f(\tau) = q^c S_{N_p, b}(q)$ is modular on a finite-index subgroup of $\SL_2(\Z)$ with finite-order multiplier. Lemma~\ref{lem:finite-index-mod}(i) and Proposition~\ref{prop:Np-galois} force $k = 0$, $S = 1$, and $b_B \in \{0, 1\}$. In~\eqref{eq:D-Np}, the triangle inequality $|S_{(2), b_B}^{(\zeta_p^\ell)}(e^{-x})| \le S_{(2), b_B}(e^{-x}) = O(e^{\frac{\pi^2}{15x}})$ bounds the entire $|\ell| \ge 2$ tail ($p \nmid \ell$) by $O\bigl(x^{-1/2} e^{\pi^2 E_2^{\mathrm{triv}}(p)/x}\bigr)$. By Proposition~\ref{prop:Np-saddle}(b)--(c), the $\ell = \pm 1$ pair strictly dominates by $e^{\frac{5\pi^2}{p^2 x}}$ and yields
+\[
+\widetilde{D}_p(x) = 2\sqrt{\frac{2\pi}{p^2 x}}\,\frac{|z_*(\theta_p)|^{b_B}}{\sqrt{|2 - z_*(\theta_p)|}}\, e^{\pi^2 E_1(p)/x}
+\left(\cos\!\left(\frac{\operatorname{Im} V_p}{x} + \widetilde{\phi}_{p,b_B,\beta}\right) + O(x)\right)
+\qquad (x \to 0^+).
+\]
+Since $\operatorname{Im} V_p > 0$ and $|2 - z_*(\theta_p)| > 0$, $\widetilde{D}_p(x)$ changes sign infinitely often as $x \to 0^+$, contradicting Lemma~\ref{lem:finite-index-mod}(ii).
+\end{proof}
+
+\section{All-Rank Extension and High-Precision Verification}\label{sec:all-rank}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all-rank}]
+Write $M^{(r)} = M \oplus I_{r-3}$ with $M \in \{M_m, N_p\}$ and $b = (b^{(3)}, b^{(0)}) \in \Q^3 \times \Q^{r-3}$, and set $s_j := b_j^{(0)} + \frac{1}{2} \in \Q$ ($1 \le j \le r - 3$). By Euler's identity $S_{(1), b_j^{(0)}}(q) = (-q^{s_j}; q)_\infty$, the Nahm sum factors as
+\begin{equation}\label{eq:direct-sum-factor}
+S_{M^{(r)}, b}(q) = S_{M, b^{(3)}}(q) \prod_{j=1}^{r-3} (-q^{s_j}; q)_\infty.
+\end{equation}
+For $M = M_m$, $(M_m^{(r)})^{-1} = M_m^{-1} \oplus I_{r-3}$ is modular at $(b^*(0), 0, \dots, 0)^\top$ since $(-q^{1/2}; q)_\infty$ is modular (after $q^{-1/48}$).
+
+Conversely, suppose $q^c S_{M^{(r)}, b}(q)$ is modular on a finite-index subgroup of $\SL_2(\Z)$ with finite-order multiplier. By Lemma~\ref{lem:finite-index-mod}(i), $c_1(M^{(r)}, b) \in \Q$ and $c_k(M^{(r)}, b) = 0$ for all $k \ge 2$. Since the rank-$1$ matrix $(1)$ has rational saddle $z_1 = \frac{1}{2} \in \Q$, we have $c_1((1), b_j^{(0)}) = \frac{1}{4}B_2(s_j) \in \Q$, so $c_1(M, b^{(3)}) = c_1(M^{(r)}, b) - \sum_{j=1}^{r-3} c_1((1), b_j^{(0)}) \in \Q$. By Propositions~\ref{prop:pell} and~\ref{prop:Np-galois}, this forces $b^{(3)}$ onto the $S = 1$ modular-base locus ($b_B \in \{0, \frac{1}{2}\}$ for $M_m$, $b_B \in \{0, 1\}$ for $N_p$), where Proposition~\ref{prop:durfee-collapse}(c) gives $c_k(M, b^{(3)}) = 0$ for all $k \ge 2$.
+
+Hence $\sum_{j=1}^{r-3} c_k((1), s_j - \frac{1}{2}) = 0$ for every $k \ge 2$. We compute $c_k((1), s - \frac{1}{2})$ explicitly for \emph{all} $s \in \R$ (positive, zero, or negative). Set $g(w) := \log(1 + e^{-w})$; since $g'(w) = -\frac{1}{2} + \frac{1}{2}\tanh\frac{w}{2}$, we have $g^{(2\nu+1)}(0) = 0$ and $g^{(2\nu)}(0) = \frac{(2^{2\nu}-1)B_{2\nu}}{2\nu} \neq 0$ for all $\nu \ge 1$. For $s \in (0, 1]$, Euler--Maclaurin summation on $\sum_{n=0}^{\infty} g((n+s)x)$ gives
+\begin{equation}\label{eq:em-euler-factor}
+\log(-e^{-sx}; e^{-x})_\infty \sim \frac{\pi^2}{12x} + \left(\frac{1}{2} - s\right)\log 2 + \frac{B_2(s)}{4}x - \sum_{\nu=1}^{\infty} \frac{(2^{2\nu}-1)B_{2\nu}}{2\nu\,(2\nu+1)!}\, B_{2\nu+1}(s)\, x^{2\nu}.
+\end{equation}
+Shifting $s \mapsto s \pm 1$ changes $\log(-e^{-sx}; e^{-x})_\infty$ by $\pm\log(1 + e^{-sx})$, whose $x^{2\nu}$-coefficient $\pm\frac{g^{(2\nu)}(0)}{(2\nu)!}s^{2\nu}$ matches $-\frac{g^{(2\nu)}(0)}{(2\nu+1)!}\bigl(B_{2\nu+1}(s \pm 1) - B_{2\nu+1}(s)\bigr)$ identically via $B_{n}(s+1) - B_{n}(s) = n s^{n-1}$. Thus~\eqref{eq:em-euler-factor} holds for \emph{every} $s \in \R$ (with $s \in \Z_{\le 0}$ contributing only a finite constant $\log 2$ at $n = -s$, which does not alter $c_{2\nu}$).
+
+Therefore $c_{2\nu}(M^{(r)}, b) = 0$ for all $\nu \ge 1$ is equivalent to $\sum_{j=1}^{r-3} B_{2\nu+1}(s_j) = 0$ for all $\nu \ge 1$. Taking the odd part of the Bernoulli generating function $\frac{t e^{st}}{e^t - 1}$ via $B_n(1 - s) = (-1)^n B_n(s)$ yields
+\[
+\frac{t}{2(e^t - 1)}\sum_{j=1}^{r-3}\bigl(e^{s_j t} - e^{(1 - s_j)t}\bigr)
+= \sum_{\nu=0}^{\infty}\left(\sum_{j=1}^{r-3} B_{2\nu+1}(s_j)\right)\frac{t^{2\nu+1}}{(2\nu+1)!}
+= C_0 t
+\]
+for $C_0 := \sum_{j=1}^{r-3} B_1(s_j)$, hence $\sum_{j=1}^{r-3}\bigl(e^{s_j t} - e^{(1 - s_j)t}\bigr) = 2C_0(e^t - 1)$. By linear independence of $\{e^{\lambda t}\}_{\lambda \in \Q}$, every $s_j \notin \{0, \frac{1}{2}, 1\}$ must pair off with a distinct index $j'$ such that $s_{j'} = 1 - s_j$. Each singleton $s_j \in \{0, \frac{1}{2}, 1\}$ gives a modular product $(-1;q)_\infty = 2(-q;q)_\infty$, $(-q^{1/2};q)_\infty$, or $(-q;q)_\infty$, and every pair $\{s_j, 1 - s_j\}$ ($s_j \in \Q$) is a modular product by Jacobi's triple product identity:
+\[
+(-q^{s_j}; q)_\infty (-q^{1 - s_j}; q)_\infty = \frac{q^{-\frac{1}{2}(s_j - \frac{1}{2})^2}}{(q;q)_\infty}\,\Theta_1\!\left(s_j - \tfrac{1}{2}; q\right).
+\]
+Consequently, $\prod_{j=1}^{r-3}(-q^{s_j}; q)_\infty$ is (up to a rational power of $q$) a non-vanishing weight-$0$ modular function on a congruence subgroup. Dividing~\eqref{eq:direct-sum-factor} by this modular product implies that $M$ itself is modular at $b^{(3)} \in \Q^3$ on a finite-index subgroup of $\SL_2(\Z)$, contradicting Theorem~\ref{thm:matrix-duality-fail} (for $M_m$) or Theorem~\ref{thm:Np-family} (for $N_p$).
+\end{proof}
+
+\subsection{Independent high-precision verification}\label{subsec:numerics}
+
+All five suites of results in Theorems~\ref{thm:quarter-period}--\ref{thm:Np-family} and Corollary~\ref{cor:all-rank} were independently checked to $50$--$140$ decimal digits, by exact symbolic algebra, and (for the complete matrix, Galois-field, two-loop Wick, and Pell-elimination core) in standalone Lean~4.36.0 (Appendix~\ref{app:wick-pell-lean}). Table~\ref{tab:verification} summarizes representative metrics from direct $3$D/$4$D Nahm sums and radial sign-change evaluations.
+
+\begin{table}[ht]
+\centering
+\caption{Selected independent verification metrics across Theorems~\ref{thm:quarter-period}--\ref{thm:Np-family}.}
+\label{tab:verification}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Theorem / Target & Parameters & Observed Metric & Agreement \\
+\midrule
+Thm.~\ref{thm:quarter-period}: $M_1^{-1}, M_3^{-1}, M_5^{-1}, M_9^{-1}$ & $q = 0.12$, $b^*(0)$ ($3$D) & $|S_{3\mathrm{D}} - \frac{\psi(q^{a^*/4})}{(q)_\infty}G(q)|$ & $\le 2.6 \times 10^{-59}$ \\
+Thm.~\ref{thm:quarter-period}: $N_2$ ($\det 13$) & $q = 0.12$, $b = (\frac{1}{2},1,-1)$ & $|S_{3\mathrm{D}} - \frac{\psi(q)}{(q)_\infty}G(q)|$ & $7.8 \times 10^{-61}$ \\
+Thm.~\ref{thm:quarter-period}: $9/5\,\mathrm{NE}$, $19/10\,\mathrm{NE}$ & $q = 0.12$, $\beta = \frac{1}{2}$ ($4$D) & $|S_{4\mathrm{D}} - \text{closed form}|$ & $\le 5.3 \times 10^{-59}$ \\
+Thm.~\ref{thm:matrix-duality-fail}: $M_1, M_3$ ($b_B = 0, \beta = 0$) & $1/x = 36,38,40,42,44$ & signs \texttt{++-++} & $D/D_{\mathrm{pred}} \in [0.9995, 1.0029]$ \\
+Thm.~\ref{thm:matrix-duality-fail}: $M_3$ ($b_B = 0, \beta = \frac{1}{3}$) & $1/x = 36,38,40,42,44$ & signs \texttt{++-++} & $D/D_{\mathrm{pred}} \in [0.9997, 1.0034]$ \\
+Thm.~\ref{thm:matrix-duality-fail}: $M_5$ ($b_B = 0, \beta = \frac{1}{3}$) & $1/x = 44,46,48,50,52$ & signs \texttt{+-++-} & $D/D_{\mathrm{pred}} \in [0.9989, 1.0021]$ \\
+Thm.~\ref{thm:matrix-duality-fail}: $M_9$ ($b_B = \frac{1}{2}, \beta = \frac{1}{3}$) & $1/x = 60,62,64,66,68$ & signs \texttt{-+{-}{-}+} & $D/D_{\mathrm{pred}} \in [0.9979, 1.0001]$ \\
+Thm.~\ref{thm:Np-family}: $N_3$ ($\det 33$, $b_B, 2\beta \in \{0,1\}$) & $1/x = 50,52,54,56,58$ & signs \texttt{++{-}{-}+} & $D/D_{\mathrm{pred}} \in [0.9985, 1.0129]$ \\
+Thm.~\ref{thm:Np-family}: $N_4$ ($\det 61$, $b_B = 0, \beta = 0$) & $1/x = 60,63,66,69,72$ & signs \texttt{-+{-}{-}+} & $D/D_{\mathrm{pred}} \in [0.9986, 1.0001]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sharp minimal rank, strong Bloch-torsion, and finite-loop obstructions]\label{rem:open}
+Both counterexample families $M_m$ and $N_p$ satisfy the weak Bloch-torsion condition~(b) while harboring a non-torsion complex Nahm component (whose Bloch--Wigner volume $-D(z_*)$ directly supplies the instanton oscillation frequency). Three structural points connect our results to recent developments:
+\begin{enumerate}[(1)]
+\item \emph{Strong Bloch-torsion vs.\ matrix-level duality:} Guo~\cite[Theorem~1.1]{Guo2026} constructed a rank-$12$ integral matrix satisfying the \emph{strong} Bloch-torsion condition~(a) on every complex component that admits no modular shift $b \in \Q^{12}$ (while admitting a two-term modular combination, $\mu = 2$), without establishing modularity of its inverse. Whether matrix-level Zagier duality~\eqref{eq:matrix-level-duality} can fail while \emph{both} strong Bloch-torsion~(a) and modularity of $A^{-1}$ hold remains open.
+\item \emph{Sharpness of rank~$3$:} In rank~$2$, every matrix in Hakimoglu-Brown's exhaustive symmetric modularity classification~\cite[Theorem~1.1, Table~1]{HakimogluBrown2026Rank2} closes under inversion (split products, the rational-point family $a \mapsto a/(2a-1)$, and six inverse pairs of exceptional matrices). Subject to that classification, rank~$3$ is the sharp minimal rank for matrix-level failure of Zagier duality.
+\item \emph{Contrast with finite-loop unimodular obstructions:} Alongside the $\infty$-loop oscillatory families $M_m$ and $N_p$, a separate unimodular ($\det = 1$) rank-$3$ integer matrix $U_1 = \bigl(\begin{smallmatrix} 2 & -1 & -2 \\ -1 & 2 & -1 \\ -2 & -1 & 5 \end{smallmatrix}\bigr)$ (directly checked in the cubic saddle field $\Q[a]/(2a^3 - 2a^2 + 9a - 1)$) satisfies weak Bloch-torsion on its cubic positive-saddle component (while a quintic component carries nonzero regulator $\approx 2.5641$), yet fails modularity across all $b \in \Q^3$ already at finite ($3$-loop) order (cf.~\cite{Helminen2026ArbitraryLoop}): the polynomial obstruction ideal from $c_1 \in \Q$ and $c_2 = 0$ has Gr\"obner basis $[1]$ on \emph{both} $U_1$ and $U_1^{-1}$.
+\end{enumerate}
+\end{remark}
+
+\appendix
+\section{Two-Loop Wick Formula, Coprime Pell Reduction, and Standalone Lean~4.36.0 Verification}\label{app:wick-pell-lean}
+
+This appendix records the exact two-loop Wick contractions and closed-form inverse Hessians underlying Propositions~\ref{prop:pell} and~\ref{prop:Np-galois}, details the coprime factorization collapsing the Pell range $0 \le Z_0 \le 219804$, and documents our standalone Lean~4.36.0 formalization.
+
+\subsection{Two-loop Wick formula and closed-form inverse Hessians}\label{subsec:app-wick}
+
+Let $z = (z_1, \dots, z_r)^\top \in (0, 1)^r$ be the unique positive solution of Nahm's equation~\eqref{eq:nahm-eq} for $M \in \Sym_r(\Q)_{>0}$, and define the polylogarithm ratios at the saddle:
+\[
+\ell_{0,i} := \frac{z_i}{1 - z_i}, \qquad
+\ell_{-1,i} := \frac{z_i}{(1 - z_i)^2}, \qquad
+\ell_{-2,i} := \frac{z_i(1 + z_i)}{(1 - z_i)^3}
+\qquad (1 \le i \le r).
+\]
+Let $H := M + \diag(\ell_{0,1}, \dots, \ell_{0,r})$ be the saddle Hessian and $G := H^{-1} = (G_{ij})_{1 \le i,j \le r}$ its inverse. Setting $u_i := b_i + \frac{1}{2}\ell_{0,i}$ and $\alpha_i := \frac{1}{6}\ell_{-1,i}$, the Garoufalidis--Zagier two-loop Wick formula~\cite{GaroufalidisZagier2021} gives the exact coefficient $c_1(M, b)$ in~\eqref{eq:radial-asymp}:
+\begin{equation}\label{eq:wick-c1}
+c_1(M, b) = E_2 + \frac{1}{2}\bigl(t_{uu} + t_{u\alpha} + t_{\alpha\alpha}\bigr),
+\end{equation}
+where
+\begin{align*}
+E_2 &:= \sum_{i=1}^r \left(-\frac{1}{24} - \frac{1}{12}\ell_{0,i} + \frac{1}{4}\ell_{-1,i} G_{ii} - \frac{1}{8}\ell_{-2,i} G_{ii}^2\right), \\
+t_{uu} &:= \sum_{i,j=1}^r u_i u_j G_{ij}, \qquad
+t_{u\alpha} := -6 \sum_{i,j=1}^r u_i G_{ij} \alpha_j G_{jj}, \\
+t_{\alpha\alpha} &:= \sum_{i,j=1}^r \alpha_i \alpha_j \bigl(9 G_{ii} G_{jj} G_{ij} + 6 G_{ij}^3\bigr).
+\end{align*}
+
+\paragraph{Closed-form inverse Hessian $G_m$ for $M_m = \Dlift_{8m, 2m}((1/2))$.}
+In $K_4 := \Q[\rho]/(\rho^4 + \rho^2 - 1)$ with $z^{(+)} = (\rho^4, \frac{1}{1+\rho}, \frac{\rho}{1+\rho})$, we have $\ell_0 = (\rho^2, \rho^{-1}, \rho) = (\rho^2, \rho + \rho^3, \rho)$, $\ell_{-1} = (1, 1 + \rho + \rho^2 + \rho^3, \rho + \rho^2)$, and $\ell_{-2} = (1 + 2\rho^2, 3 + 5\rho + 3\rho^2 + 3\rho^3, \rho + 3\rho^2 + 2\rho^3)$. Setting $u := 1 + 2\rho^2$ (which satisfies $(\frac{1}{2} + \rho^2)^{-1} = \frac{2}{5}u$ since $1 + 4\rho^2 + 4\rho^4 = 5$) and $c_m := 5 + m u$, the exact inverse of $H_m := M_m + \diag(\rho^2, \rho^{-1}, \rho)$ for every $m \neq 0$ is
+\begin{equation}\label{eq:Gm-closed}
+G_m = H_m^{-1} = \frac{1}{40m(1+\rho)^2}
+\begin{pmatrix}
+16m(1+\rho)^2 u & -4m\rho(1+\rho)u & 4m(1+\rho)u \\
+-4m\rho(1+\rho)u & \rho(40m + \rho c_m) & -\rho(c_m - 40m) \\
+4m(1+\rho)u & -\rho(c_m - 40m) & 40m\rho + c_m
+\end{pmatrix}.
+\end{equation}
+Multiplying $H_m G_m$ modulo $\rho^4 + \rho^2 - 1$ checks $H_m G_m = I_3$ directly; reducing via $(1+\rho)^{-1} = 2 - 2\rho + \rho^2 - \rho^3$ expresses every entry of $G_m$ in the $\Q$-basis $\{1, \rho, \rho^2, \rho^3\}$ linearly in $1/m$, and substituting $G_m$ into~\eqref{eq:wick-c1} produces~\eqref{eq:Mm-c1-r0}--\eqref{eq:Mm-c1-r3} identically (kernel-checked in Lean~4 by \texttt{H\_Mm\_mul\_G\_Mm} and \texttt{c1\_Mm\_wick\_eq}).
+
+\paragraph{Inverse Hessian $G_{\Dlift}$ for $\Dlift_{a,v}((2))$.}
+Over $K = \Q(z_1)$ ($z_1^2 + z_1 - 1 = 0$) and any characteristic-$0$ extension containing $\rho = z_1^{v/a}$, the saddle $z^{(+)} = (z_1, \frac{1}{1+\rho}, \frac{\rho}{1+\rho})$ has $\ell_0 = (z_1 + 1,\allowbreak \rho^{-1},\allowbreak \rho)$, $\ell_{-1} = (2z_1 + 3,\allowbreak \frac{1+\rho}{\rho^2},\allowbreak \rho(1+\rho))$, and $\ell_{-2} = (8z_1 + 13,\allowbreak \frac{(1+\rho)(2+\rho)}{\rho^3},\allowbreak \rho(1+\rho)(1+2\rho))$. Setting $w := 2 - z_1$ (satisfying $(2 + z_1 + 1)^{-1} = \frac{1}{5}w$) and $c_{\Dlift} := 5a + v^2 w$, the exact inverse of $H_{\Dlift} := \Dlift_{a,v}((2)) + \diag(z_1 + 1, \rho^{-1}, \rho)$ is
+\begin{equation}\label{eq:GD-closed}
+G_{\Dlift} = H_{\Dlift}^{-1} = \frac{1}{5a^2(1+\rho)^2}
+\begin{pmatrix}
+a^2(1+\rho)^2 w & -av\rho(1+\rho)w & av(1+\rho)w \\
+-av\rho(1+\rho)w & \rho(5a^2 + \rho c_{\Dlift}) & -\rho(c_{\Dlift} - 5a^2) \\
+av(1+\rho)w & -\rho(c_{\Dlift} - 5a^2) & 5a^2\rho + c_{\Dlift}
+\end{pmatrix}.
+\end{equation}
+Notice that~\eqref{eq:Gm-closed} and~\eqref{eq:GD-closed} share the same block structure. Substituting~\eqref{eq:GD-closed} into~\eqref{eq:wick-c1} modulo $z_1^2 + z_1 - 1$ cancels all negative powers of $\rho$ and all higher powers of $(1+\rho)^{-1}$, collapsing $(1+\rho)^2\bigl(c_1(\Dlift_{a,v}((2)), b) - c\bigr)$ identically to $A_0 + A_1\rho + A_2\rho^2$ with $A_0, A_1, A_2 \in K$ and yielding~\eqref{eq:Esym}--\eqref{eq:Easym} (kernel-checked in Lean~4 by \texttt{H\_Dav\_mul\_G\_Dav} and \texttt{c1\_Dav\_poly\_eq}).
+
+\subsection{Coprime factorization of \texorpdfstring{$X_0^2 - 481 Z_0^2 = 25$}{X0\^{}2 - 481 Z0\^{}2 = 25}}\label{subsec:app-pell}
+
+To classify all integer solutions to $X_0^2 - 481 Z_0^2 = 25$ with $X_0 > 0$ and $0 \le Z_0 \le 219804$ without brute-force search over $2.2 \times 10^5$ values, observe first that $Z_0 = 0$ gives $(X_0, Z_0) = (5, 0)$. For $1 \le Z_0 \le 219804$, we have $5 < X_0 \le \lfloor\sqrt{25 + 481 \cdot 219804^2}\rfloor = 4820678 < 4820679$, and
+\[
+(X_0 - 5)(X_0 + 5) = 481 Z_0^2 = 13 \cdot 37 \cdot Z_0^2.
+\]
+Let $g := \gcd(X_0 - 5, X_0 + 5)$. Since $g \mid 10$, we have $g \in \{1, 2, 5, 10\}$, so $\gcd(g, 481) = 1$, forcing $g^2 \mid Z_0^2$ and hence $g \mid Z_0$. Writing $X_0 - 5 = g a'$, $X_0 + 5 = g b'$, and $Z_0 = g w'$ yields coprime positive integers $a', b'$ satisfying $a' b' = 13 \cdot 37 \cdot (w')^2$ and $b' - a' = 10/g$. Because $\gcd(a', b') = 1$ and $13, 37$ are prime, there exist a split $481 = AB$ with $(A, B) \in \{(1, 481), (481, 1), (13, 37), (37, 13)\}$ and coprime positive integers $s, t$ with $w' = st$ such that
+\[
+a' = A s^2, \qquad b' = B t^2, \qquad B t^2 - A s^2 = \frac{10}{g}.
+\]
+Congruences modulo $4$ and $13$ eliminate $12$ of the $16$ pairs $(g; A, B)$ immediately:
+\begin{enumerate}[(1)]
+\item If $g \in \{1, 5\}$, then $10/g \in \{10, 2\} \equiv 2 \pmod{4}$, whereas $A \equiv B \equiv 1 \pmod{4}$ implies $B t^2 - A s^2 \equiv t^2 - s^2 \in \{0, 1, 3\} \pmod{4}$ ($8$ cases eliminated).
+\item If $g = 2$ ($b' - a' = 5$) and $(A, B) \in \{(1, 481), (481, 1)\}$, reduction modulo~$13$ gives $-s^2 \equiv 5$ or $t^2 \equiv 5 \pmod{13}$, impossible since $\pm 5$ are quadratic non-residues modulo~$13$ ($2$ cases eliminated).
+\item If $g = 10$ ($b' - a' = 1$) and $(A, B) \in \{(13, 37), (37, 13)\}$, reduction modulo~$13$ gives $-2t^2 \equiv 1 \implies t^2 \equiv 6 \pmod{13}$ or $2s^2 \equiv 1 \implies s^2 \equiv 7 \pmod{13}$, both quadratic non-residues modulo~$13$ ($2$ cases eliminated).
+\end{enumerate}
+Using $X_0 \le 4820678$, only four tiny finite branches survive:
+\begin{itemize}
+\item $g = 10$, $(A, B) = (1, 481)$: $s^2 = 481 t^2 - 1$ with $4810 t^2 = X_0 + 5 \le 4820683 \implies 1 \le t \le 31$ (no solution).
+\item $g = 10$, $(A, B) = (481, 1)$: $t^2 = 481 s^2 + 1$ with $4810 s^2 = X_0 - 5 \le 4820673 \implies 1 \le s \le 31$ (no solution).
+\item $g = 2$, $(A, B) = (13, 37)$: $13 s^2 = 37 t^2 - 5$ with $74 t^2 = X_0 + 5 \le 4820683 \implies 1 \le t \le 255$ (no solution).
+\item $g = 2$, $(A, B) = (37, 13)$: $13 t^2 = 37 s^2 + 5$ with $74 s^2 = X_0 - 5 \le 4820673 \implies 1 \le s \le 255$: unique solution $(s, t) = (16, 27)$, yielding $X_0 = 74 \cdot 16^2 + 5 = 18949$ and $Z_0 = 2 \cdot 16 \cdot 27 = 864$.
+\end{itemize}
+Altogether this collapses the fundamental domain to $31 + 31 + 255 + 255 = 572$ integer checks (verified inside Lean's kernel via \texttt{decide}, without \texttt{native\_decide}, in \texttt{pell481\_small\_bound}).
+
+\subsection{Standalone Lean~4.36.0 verification and boundary}\label{subsec:app-lean}
+
+Every algebraic, matrix-theoretic, number-field, Wick-contraction, and Pell-elimination result in this paper is formally verified in the standalone, zero-dependency Lean~4.36.0 package \texttt{ZagierMatrixDuality} (built purely on Lean's standard library, with no Mathlib dependency). It comprises $261$ proved theorems and lemmas across four modules:
+\begin{itemize}
+\item \texttt{MatrixDuality} ($43$ theorems): rank-$3$ symmetric matrix arithmetic, Cholesky/Sylvester positive-definiteness over $\Q$, exact determinant and inversion of $\Dlift_{a,v}((B))$, and exact inverses, determinants, positive-definiteness, and strict non-Euler bounds for $M_m$ ($m \ge 1$, non-Euler for $m \ge 3$) and $N_p$ ($p \ge 1$, including $N_2$ of determinant~$13$, non-Euler for $p \ge 3$).
+\item \texttt{GaloisField} ($74$ theorems): irrationality of $\sqrt{5}$, characteristic-$0$ field instances for $K_2 = \Q[z_1]/(z_1^2 + z_1 - 1)$ and $K_4 = \Q[\rho]/(\rho^4 + \rho^2 - 1)$, irreducibility of $X^4 + X^2 - 1$ over $\Q$, verification of all three Nahm equations for $M_m$ for every odd $m = 2k + 1$, and exact Hessian inversion $H_m G_m = G_m H_m = I_3$ in $K_4$ for all $m \neq 0$.
+\item \texttt{GaloisElimination} ($144$ theorems): direct derivation of~\eqref{eq:Mm-c1-r0}--\eqref{eq:Mm-c1-r3} from~\eqref{eq:wick-c1}; full Nagell descent, coprime factorization, and modular orbit exclusion for $X^2 - 481 Z^2 = 25$ (Proposition~\ref{prop:pell}); exact Hessian inversion $H_{\Dlift} G_{\Dlift} = I_3$ and Wick reduction to $(1+\rho)^2(c_1 - c) = A_0 + A_1\rho + A_2\rho^2$ over any characteristic-$0$ field; and a self-contained proof (via quadratic companion norms and Lucas polynomials) of $K_2$-linear independence of $\{1, \rho, \rho^2\}$ establishing Proposition~\ref{prop:Np-galois} for all $(a, v)$ with $\denom(v/a) = p \ge 3$ and all $N_p$ ($p \ge 3$).
+\item \texttt{VerifyAxioms}: executes \texttt{\#print axioms} on all $59$ headline theorems, confirming dependence strictly on Lean's standard logical foundation (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}.
+\end{itemize}
+
+\paragraph{Verification boundary.}
+To keep the formal-versus-analytic boundary completely transparent: the Lean~4.36.0 development machine-checks all algebraic pillars of the paper---namely, matrix inversion, determinants, positive-definiteness, and non-Euler inequalities; construction and irreducibility of $K_2$ and $K_4$; Nahm's equations and closed-form Hessian inverses $G_m$ and $G_{\Dlift}$; exact derivation of the two-loop Wick coefficients~\eqref{eq:Mm-c1-r0}--\eqref{eq:Mm-c1-r3} and~\eqref{eq:Esym}--\eqref{eq:Easym}; Nagell descent, coprime Pell reduction, and modular orbit exclusion (Proposition~\ref{prop:pell}); and $K_2$-linear independence of $\{1, \rho, \rho^2\}$ together with the all-$(a, v)$ Galois elimination (Proposition~\ref{prop:Np-galois}). The analytic pillars---asymptotic identification of the Garoufalidis--Zagier Wick formula~\eqref{eq:wick-c1} with $c_1(M, b)$ in~\eqref{eq:radial-asymp}, finite-index modularity constraints (Lemma~\ref{lem:finite-index-mod}), Durfee collapse, Poisson summation, and quarter-period cancellation (Proposition~\ref{prop:durfee-collapse}, Theorem~\ref{thm:quarter-period}), Slater asymptotics, Meinardus--Cauchy contour integration, strict concavity, and Envelope Theorem bounds (Lemma~\ref{lem:meinardus}, Propositions~\ref{prop:gieseking-saddle} and~\ref{prop:Np-saddle}), and the odd-Bernoulli Euler--Maclaurin all-rank reduction (Corollary~\ref{cor:all-rank})---are proved analytically in Sections~\ref{sec:prelim}--\ref{sec:all-rank}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

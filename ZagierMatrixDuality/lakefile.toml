@@ -1,0 +1,15 @@
+name = "ZagierMatrixDuality"
+version = "0.1.0"
+defaultTargets = ["MatrixDuality", "GaloisField", "GaloisElimination", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "MatrixDuality"
+
+[[lean_lib]]
+name = "GaloisField"
+
+[[lean_lib]]
+name = "GaloisElimination"
+
+[[lean_lib]]
+name = "VerifyAxioms"
